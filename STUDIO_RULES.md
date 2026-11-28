@@ -422,7 +422,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 - When a repo's train runs (Michael, 2026-11-24, ROC-4889: "it should go on ready"; 2026-11-25, ROC-5071: "Yes, prove
   then build"; 2026-11-28, the reset above): every train repo lands each ready branch alone (`"each": true` on every
   repo in config/train.json). Marking a branch ready starts its own `rls-linear train run --branch` process at once,
-  beside any other: no batch, no wait behind another branch. Its check is that branch's own scoped check on the
+  beside any other: no batch, no wait behind another branch. Marking it again at a newer commit stops the older
+  run's wait within one poll; that run sends nothing back and never clears the newer mark (train.py `remarked`). Its check is that branch's own scoped check on the
   exact commit. In the design system that check runs before the branch takes the landing turn, so it waits in no
   line and a red one goes back having held no turn; the turn is then taken only to rebase and fast-forward, and a
   check runs under it only after an overlap or a conflict, as the second of the two full checks (land.py
