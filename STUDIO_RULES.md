@@ -547,11 +547,13 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   no client is actively using, a deploy is always doable when most opprotune", machine/RULES-HISTORY.md, "2026-11-28,
   pipeline reset"; it replaces 2026-11-17's "Batch a few times a day (Recommended)", ROC-3800). A green CI run on main
   deploys changed edge functions as above and uploads the Worker as a version tagged with its commit, not live; the
-  Deploy workflow's 10-minute schedule puts the newest upload on main live with `wrangler versions deploy` once no
+  same Deploy run then puts the newest upload on main live with `wrangler versions deploy` once no
   client session has been seen for 15 minutes (the portal's own activity heartbeat, counts only; staff, demo and test
   sessions do not count), or, after 12 hours of waiting, in the quietest hour of the last 28 days, and skips when it
   already is live (portal `scripts/deploy/pick-worker-version.mjs` and `scripts/deploy/deploy-when-idle.mjs`;
-  `target=check` is its dry run). Overnight, 06:00 to 10:00 UTC (1 to 5 a.m. US Eastern in winter), the newest upload
+  `target=check` is its dry run). While a client is on, the run starts a `target=when-idle` run that asks again 10
+  minutes later, and so on, rather than waiting for GitHub's schedule, which ran 12 hours late on 2026-11-28; an
+  hourly cron only restarts a broken chain (ROC-5362). Overnight, 06:00 to 10:00 UTC (1 to 5 a.m. US Eastern in winter), the newest upload
   goes live whether or not a client is on (Michael, 2026-11-28: "make it also auto deploy over night regardless").
   `AUTO_DEPLOY` is on (Michael, 2026-11-28: "Turn on AUTO_DEPLOY for the portal"; it replaces the cleanup plan's "stays
   off until R2"). Michael, or a fix that cannot wait, forces a deploy by hand (Michael, 2026-11-28: "allow for me to
@@ -571,8 +573,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 ### Merges that deploy
 Moved word for word from machine/CLAUDE.md, "Git: several sessions share each repo" (ROC-3935).
 - A green Risk A or B merge in the portal or website deploys through the repo's own deploy workflow without asking; then
-  check production. The portal's Worker goes live when no client is on it: the merge uploads it and the Deploy workflow's
-  10-minute check puts it live once the portal is idle (`rules/deploys.md`).
+  check production. The portal's Worker goes live when no client is on it: the merge's Deploy run uploads it, puts it
+  live at once when the portal is idle, and otherwise checks again every 10 minutes (`rules/deploys.md`).
 
 ## Changing the rules: the procedure
 - When Michael changes a rule in chat, write it into its file (plugin, CLAUDE.md or skill) before acting on it, add his
