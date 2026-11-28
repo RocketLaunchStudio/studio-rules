@@ -407,11 +407,14 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   then build"; 2026-11-28, the reset above): every train repo lands each ready branch alone (`"each": true` on every
   repo in config/train.json). Marking a branch ready starts its own `rls-linear train run --branch` process at once,
   beside any other: no batch, no wait behind another branch. Its check is that branch's own scoped check on the
-  exact commit; the landing turn still serializes pushes to main, and a clean rebase keeps the pass. The 30-minute
-  sweeper starts one run per ready branch not already landing. Nothing runs while a freeze is on; `--now` lands one
-  branch at once outside the train. Why (the proofs, 2026-11-18 to 25): the batch train took a median 78 and a mean
-  117 minutes from ready to main, mostly queued behind the running train, while the same 29 branches replayed one by
-  one take a median 10.5 and a mean 11.8; 78% of failures belonged to one branch alone.
+  exact commit. In the design system that check runs before the branch takes the landing turn, so it waits in no
+  line and a red one goes back having held no turn; the turn is then taken only to rebase and fast-forward, and a
+  check runs under it only after an overlap or a conflict, as the second of the two full checks (land.py
+  `CHECK_FIRST_REPOS`; the turn wait before the first check was a third of its landing time, 26 to 28 Nov).
+  Elsewhere the first check takes the turn for its rebase and push, then lets it go. The 30-minute sweeper starts
+  one run per ready branch not already landing. Nothing runs while a freeze is on; `--now` lands one branch at once
+  outside the train. Why one at a time: batches took a median 78 minutes from ready to main, the same 29 branches one
+  by one 10.5 (2026-11-18 to 25).
 - Retired (Michael, 2026-11-26, ROC-5124, his answers in `docs/landing-checks/mechanisms-2026-11-26.md`; gone at once
   by the 2026-11-28 reset): batching and halving, with the stack's cheap pre-check, the split by check level and
   culprit-finding; the look-ahead hold (`holdMinutes`, `rls-linear train soon`); the 24-hour no-recheck of a red tree
