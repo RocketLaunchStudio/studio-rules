@@ -276,7 +276,21 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   other 7 (Michael, 2026-11-28: "Yes, 2 days"). `--idle-days <n>` (never under half a day) shortens the 7-day
   idle wait only for a consolidation Michael asked for (2026-11-20, Crew Console cleanup v2: "Can we go ahead and work
   on consolidating the worktrees and branches to main and cleaning from there?"). For a worktree the Claude app leased or pooled, use only
-  `git worktree prune`, once its folder is gone, never `git worktree remove`.
+  `git worktree prune`, once its folder is gone, never `git worktree remove`. An archived session holds its worktree
+  only while that worktree has work off main (ROC-5130).
+- A landing clears what it leaves (Michael, 2026-11-26, ROC-5130: "Auto-remove when landed and clean (Recommended)";
+  2026-11-28: branches and worktrees are to be managed automatically). Once a branch's work is on main, `rls-linear
+  land` and the train archive its GitHub copy as `refs/archive/<date>/<branch>` and delete it, only after proving the
+  work is on main (no commit left, no merge commit, nothing reverted; an open pull request keeps it), and remove each
+  worktree of it on that Mac that passes the worktree sweep's tests. The landing session's own worktree stays while
+  the session is open. The landing prints one `Archive hint:` line: a session with no other piece in hand offers the
+  wrap-up's Archive action then (at the ready mark on a train repo, since the session does not wait for the landing).
+  `land/` refs go when their landing settles, landed or stopped, and a train stack and its `land/` refs once no fresh
+  run holds them, archived first when off main. The daily backstop is `rls-linear repo-tidy --apply`, run by launchd
+  on the laptop at 05:30 (`config/com.rocketlaunchstudio.repo-tidy.plist`): the worktree sweep, local `claude/*`
+  branches no worktree holds whose work is on main (`worktrees local-branches`, each restore command logged), the
+  branch sweep and `train tidy-refs` for each train repo, with the counts before and after in
+  `~/.local/state/rls/repo-tidy.json`.
 - An agent may delete a GitHub branch only when its work is on main (`git cherry origin/main <branch>` lists nothing
   left) or a copy is confirmed on GitHub under an `archive/<date>/` name at the same commit first. `main` is never
   deleted. An `archive/` branch is converted to a tag: it goes only once a tag of the same name holds the same commit
@@ -289,6 +303,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   including one in a script or a push that names an empty source.
   For many branches at once, `rls-linear branches --apply` (ROC-3586) archives each landed or superseded branch's tip
   at `refs/archive/<date>/<branch>` on GitHub and then deletes it through `branch-delete`; stranded ones are listed only.
+  A landed branch goes once it is a day old, any other once it is 7 (ROC-5130).
   `git cherry` misses work made in a merge commit and a landing later reverted on main, so both commands treat such
   a branch as not landed.
 
