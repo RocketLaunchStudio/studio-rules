@@ -282,8 +282,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   2026-11-28: branches and worktrees are to be managed automatically). Once a branch's work is on main, `rls-linear
   land` and the train archive its GitHub copy as `refs/archive/<date>/<branch>` and delete it, only after proving the
   work is on main (no commit left, no merge commit, nothing reverted; an open pull request keeps it), and remove each
-  worktree of it on that Mac that passes the worktree sweep's tests. The landing session's own worktree stays while
-  the session is open. The landing prints one `Archive hint:` line: a session with no other piece in hand offers the
+  worktree of it on that Mac that passes the worktree sweep's tests, without the idle wait (the landing shows the
+  work is finished). A worktree an open session uses (its folder, or one its shell worked in), a process inside, an
+  app lease or a pin keeps it, so the landing session's own worktree stays while the session is open. The landing prints one `Archive hint:` line: a session with no other piece in hand offers the
   wrap-up's Archive action then (at the ready mark on a train repo, since the session does not wait for the landing).
   `land/` refs go when their landing settles, landed or stopped, and a train stack and its `land/` refs once no fresh
   run holds them, archived first when off main. The daily backstop is `rls-linear repo-tidy --apply`, run by launchd
