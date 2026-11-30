@@ -150,6 +150,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   - who holds work, what is planned and why: the work tracker's live record; check anything it says was built, landed
     or is under way against the repository;
   - how work is done here: the rules files (this file, each repo's CLAUDE.md or AGENTS.md, plugins' skills and rules).
+  - what Michael marked in the design system's Lab: the Lab's database, read with the design system's
+    `scripts/lab.py inbox` (Michael, 2026-11-30: "Database, no git copy (Recommended)").
 - Everything else is a dated copy: a summary, what a Linear issue says was built or landed, a handoff, a note, a start
   brief, another session's message, a ticked box, Claude's memory, your own earlier turns. Before a step depends on a fact, read it at its home in
   this turn, unless you already did and nothing since could have changed it. For an issue, run `rls-linear show ROC-n`,
@@ -317,6 +319,13 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
 - Land before the piece is finished only when a reader needs the change on main now: `rls-ds`, the Decide site, or a
   session about to branch from `origin/main`. A page republish, a repo copy of an artifact or a status-log line is not
   a piece.
+- The design system's Lab is not landed (Michael, 2026-11-30, asked whether Lab content and marks may skip the train:
+  "Yes, publish without landing (Recommended)"; and "Database, no git copy (Recommended)"). Lab content (reference
+  demos, their item lists and page demos) goes live by the design system's upload script (`scripts/lab.py publish`,
+  as `scripts/media.py push` uploads pictures), and its source stays in the shared evidence folder. Michael's Lab marks
+  live in the Lab's database, read with `scripts/lab.py inbox`; they are never copied into git. Neither is a piece,
+  and neither waits for a check or a landing. The Lab's own code, and every kit part, section and effect it shows,
+  lands as usual. Until `scripts/lab.py` is on main, Lab content stays where it is today.
 - A session that ends with pushed commits not on main lands them or hands them off (Michael, 2026-11-14, ROC-3342:
   "Yes, all five"). A Stop hook (`scripts/unlanded.py stop`) names commits on a `claude/*` branch that are pushed but
   not on main, once per pushed tip in a session; it never asks for a push. A SessionEnd hook notes the session's branch
