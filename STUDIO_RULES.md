@@ -198,7 +198,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
 - Land with `rls-linear land`, not by rebasing and asking for a second full check by hand. It takes the repo's landing
   turn, rebases on `origin/main`, applies the rebase rule below (old tip's green full check, main's changed files,
   `git patch-id --stable`), runs the quick or full check accordingly, then pushes and fast-forwards main (a pull request
-  with auto-merge for the portal and rls-demo). `--dry-run` shows the decision without pushing. A rebase conflict stops
+  with auto-merge for the portal). `--dry-run` shows the decision without pushing. A rebase conflict stops
   it with the branch unchanged, unless the repo's project-map entry names an `onConflict` command (the design system:
   `python3 scripts/ds_register.py regen`, which takes main's copy of generated files, keeps both sides of append-only
   ledgers and reruns the generators); `land` runs it, continues the rebase, and the result takes one full check, except
@@ -225,7 +225,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   ROC-2995: "Yes - as recommended - intend to add all fixes and improvements suggested.").
 - The Client Portal's full check is GitHub's "CI passed" in full mode on the pull request's head, with no Mac job: push,
   open the pull request at once and turn on auto-merge.
-- Only a repo whose `main` requires a pull request (the Client Portal, rls-demo: `PR_REPOS` in `land.py`) lands by
+- Only a repo whose `main` requires a pull request (the Client Portal: `PR_REPOS` in `land.py`) lands by
   pull request, after its own check is green, with auto-merge (rebase method) and Auto-fix on unless the diff touches a
   Tier C path in `rules/risk-tiers.md`. A Tier C path never gets auto-merge. `land` then releases the landing turn and
   watches the pull request until GitHub merges it or a required check fails (ROC-3401): it prints "Landed: <pull
@@ -529,7 +529,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   request, on a quick check (static checks, a Debug build of both apps, tests of the packages a change touches); its
   full gate and launch check run nightly and before TestFlight builds, and main stops requiring the gate ("Quick land,
   full nightly (Recommended)", "Own train now (Recommended)"). After the fold it rides the design system's train in
-  its own lane. Until this is built, its current gate stays.
+  its own lane. Built 2026-11-30 (ROC-4904): its quick check is `scripts/quick-land`, its daily is main-watch's, and
+  `land` keeps the full gate only while main's ruleset still requires `gate / gate`.
 - Crew Console's quick check is lint, the agent doctor and a Debug build of only the targets a change touches;
   backend and docs changes build nothing ("Build what it touches (Recommended)").
 - A finishing session marks its branch ready and never waits ("Should depend on the nature of the agent, and if its a
