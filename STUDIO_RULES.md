@@ -264,7 +264,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   where it is. What lands is only what was committed when the check ran. Two cases still stop a landing; land names
   the files, changes nothing, and you commit or finish the edits and land again:
   - main changed a file you have uncommitted edits to, so moving the branch would overwrite them;
-  - the repo's quick command runs in your worktree (claude-plugins, Studio Companion, Edit Buddy, Asset Flow, the
+  - the repo's quick command runs in your worktree (claude-plugins, Studio Companion, Iris (formerly Edit-Buddy), Asset Flow, the
     studio board, and Crew Console's `crew quick-land` on a quick landing; the design system has none) and you have uncommitted edits when it would start,
     or edit or commit while it runs. Its result would test your edits, not the commit being landed, so it never
     counts (ROC-3612).
@@ -344,7 +344,7 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   it on main now: a rule change other sessions must read, a decision record that closes an issue, or a doc another
   session is about to branch from. A research note, a status line or a page's repo copy waits for the piece. Crew Console,
   Studio Companion and Asset Flow have a landing check scoped to the paths a change touches, with the full suite
-  nightly, as Edit Buddy and the kit do (ROC-3245).
+  nightly, as Iris and the kit do (ROC-3245).
 - A later step (push hook, pull request, deploy, the push to main) reuses a green status on that exact commit. A step
   that reaches clients, crew or the public reuses only a full check's green (see "What a landing checks").
 
@@ -548,7 +548,7 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   screens ("Production, demo client only"; "Admin too"), with email, payments and outbound calls blocked, deletes and
   bulk changes refused outside the demo client ("Block deletes outside demo (Recommended)"); edge function and schema
   changes are not previewed. Apple apps: a just-Michael TestFlight or direct install from any branch ("Any branch,
-  build only (Recommended)"; Crew Console's `dev-*` lane needs Michael's Xcode Cloud step, ROC-1080). Edit Buddy keeps
+  build only (Recommended)"; Crew Console's `dev-*` lane needs Michael's Xcode Cloud step, ROC-1080). Iris keeps
   its landing check before an install over his real app; the Pi is previewed on a simulated Pi on the Mac and its
   `make deploy` keeps `make test`; claude-plugins and linear-relay have no preview ("Approve, Edit Buddy keeps gate
   (Recommended)"; "All projects should allow for a fast lane preview/staging capability").
