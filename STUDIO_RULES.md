@@ -245,8 +245,8 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   rebase first", after "could we please adapt our landing approach? so we arent so stuck?"; this replaces, for these
   repos, the ROC-3280 line "a rebased commit gets its own full check"): after a rebase that touched none of the
   branch's files, did not change how the check runs (`RECHECK_ALWAYS`, and the repo's own list) and left the patch
-  identical (`git patch-id --stable`), the earlier green `verify` and `mac` stand (the design system's quick check is
-  its mark-time `scripts/quick.sh`, "What a landing checks" below; land runs no second copy of it). The pass reaches the rebased commit only through
+  identical (`git patch-id --stable`), the earlier green `verify` and `mac` stand (the design system runs no mark-time
+  check, "What a landing checks" below). The pass reaches the rebased commit only through
   the repo's own required workflows, run by GitHub Actions on the commit's `land/**` push, never as a status `land`
   posts: main's protection pins each check to GitHub Actions (app 15368), and GitHub counts a pinned check only from
   that app. So a repo takes this rule only when its workflows carry the reuse themselves (the design system's
