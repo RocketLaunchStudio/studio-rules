@@ -496,6 +496,14 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   starts main's full check again, as the landing may be its fix; while a session holds main's fix, only a landing that
   carries the holder's work (its branch, or a needs-main mark) does. While main is green no landing starts one
   (ROC-5071).
+- The train reads main after each landing and reverts a proven culprit (ROC-5880) (Michael, 2026-12-01: "Yes, option
+  A"). In a repo whose `mainCheck` (config/train.json) names main's own workflow, the sweeper reads that workflow's
+  newest finished push run on main. Red counts as main red for the guard above, the same as a red `full-check`.
+  The train then re-runs the red run's failed jobs once, and re-runs the newest green run before it once. Red again
+  on the landing while the green run passes again, with exactly one landing between them: that landing is the culprit.
+  The train marks a `git revert` of its commits ready with `--allow-revert`, lands it like any branch, and returns the
+  culprit's issue to Todo with both runs. Green on the re-run: a flake, quarantined as above. Red on both, more than
+  one landing between them, or a revert that conflicts: no revert; one issue is filed for main's fix. Nothing pauses.
 - One fixer for a red main (ROC-4951) (Michael, 2026-11-24, ROC-4889: "Write it (Recommended)"). Before building anything for a red main, run `rls-linear main-fix show`. If a
   session holds main's fix, reach it on its issue and build nothing for main's red unless it hands the fix over. If
   nobody does, take it first with `rls-linear main-fix claim --issue ROC-<n>` (a `land --needs-main` while main is red
