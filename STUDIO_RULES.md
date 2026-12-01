@@ -410,7 +410,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   validate steps; ROC-5341). A failure
   leaves the branch unmarked. The design system has no mark-time check (Michael, 2026-11-30, ROC-5703: "Retire it
   (Recommended)"): every fault it caught was also caught by the landing's GitHub Verify; `scripts/quick.sh` stays an
-  optional local check, and a conflict shows when the train rebases. Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
+  optional local check, and a conflict shows when the train rebases. A repo with no mark-time check still gets the
+  train's own guards at the mark, without a rebase: the revert guard, and (unless the repo settles conflicts with
+  `onConflict`) a conflict with main, so neither costs a train round later (ROC-5877). Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
   runner in place of the session's Mac (Michael, 2026-11-30, pipeline audit: "Mark check off laptop (Recommended)";
   ROC-5670): the rebase and its guards stay on the Mac, land pushes the rebased commit to
   `train/mark/<branch>/<sha12>`, dispatches the workflow there with the same command and `RLS_MARK_BASE`, reads its
@@ -468,7 +470,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   things like this - that many sessions shouldnt be sent back for a flaky error like that, they should adapt so we dont
   get ourselves stuck wasting minutes and time"). A red check whose failure names none of the branch's own files and
   is not main's own gets one named re-run of its failed jobs on the same commit ("one named re-run: <tests>"). If that
-  passes, the branch lands and the test is a flake: the train quarantines it with an issue and a 7-day expiry, and
+  passes (land waits for that re-run's own attempt to end, not a fixed two minutes, ROC-5671), the branch lands and
+  the test is a flake: the train quarantines it with an issue and a 7-day expiry, and
   notes it on the failure ledger; the issue asks whether the test is flawed and can be dropped or rewritten. A
   quarantined test still runs on every landing and reports, but cannot send work back; the nightly full check and
   every release run it strictly. The list is `refs/train/quarantine` on the repo, written only by the train or by hand
@@ -499,8 +502,10 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   process, I never really open the items myself in linear."). Built 2026-11-25 (ROC-4901, ROC-4867,
   ROC-4869): `rls-linear land --proof "1=...; 2=landing" --waiting-on "3: <what>"` stores the proof on the ready mark,
   which moves the issue to In Review and releases the claim; the train closes, blocks or sets Todo at landing and
-  routes a send-back through the returns desk; a sent-back commit is marked again only with `--again
-  "<why>"` until that refusal is removed (Michael, 2026-11-26: "Drop it on the train (Recommended)"; bullet above);
+  routes a send-back through the returns desk; a failed check whose log shows a known machine or GitHub fault
+  (a full artifact store, a refused read, a check run in the main checkout; train.py `ENVIRONMENT_FAULTS`) leaves the
+  branch ready instead (ROC-5877); a sent-back commit is marked again only with `--again
+  "<why>"`, or `--allow-revert "<why>"` alone after a revert-guard send-back (ROC-5877), until that refusal is removed (Michael, 2026-11-26: "Drop it on the train (Recommended)"; bullet above);
   `rls-linear train status` and the morning report list send-backs not on main (the linear skill's
   `references/finish-and-git.md`). A mark with no proof lands to Todo for the next session to prove.
 - How a send-back reaches a session: the returns desk (Michael, 2026-11-28: "Returns can go to the Issue";
