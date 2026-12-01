@@ -57,7 +57,10 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   lands, batches and checks: `rules/landing.md`. A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
   merges, arms auto-merge, marks work ready or runs a workflow; it pushes its branch, opens a draft pull request and
   reports, and its lead lands it. That draft pull request is the mailbox: a lead that starts a cloud lane runs
-  `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30).
+  `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30). The one exception
+  is the design system's cloud lead, a session on the RLS-CLOUD environment briefed by that repo's `docs/CLOUD-LEAD.md`:
+  it reviews lane pull requests and lands them with commands that start `RLS_CLOUD_LEAD=1` (Michael, 2026-12-01:
+  "Yes, any RLS-CLOUD session"). A lane never writes that.
 - A small Risk A or B fix needs no Linear issue; its commit message is the record.
 - Michael approves these Risk C acts, before they run: charging a client, sending a message to a real client's
   inbox, deleting his photos or video, permanently deleting production data and spending his money.
