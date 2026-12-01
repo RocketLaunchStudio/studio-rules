@@ -39,6 +39,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - Before deleting or overwriting anything that looks unused, check what depends on it and whether another branch holds a
   newer version. Adapt it rather than delete it.
 - No emojis in product or UI text. No em dashes in prose.
+- Run a red team or an extra review pass on a plan or change only when Michael asks. The independent review of code
+  that charges a client or sends client email stays (Michael, 2026-12-01: "Only when you ask (Rec.)").
 - For details that change between versions (Claude Code, libraries, APIs), check current docs or the lockfile, not
   memory.
 - Batch steps that do not depend on each other. Reads, searches and check commands that can run together go out in
@@ -57,8 +59,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   reports, and its lead lands it. That draft pull request is the mailbox: a lead that starts a cloud lane runs
   `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30).
 - A small Risk A or B fix needs no Linear issue; its commit message is the record.
-- Michael approves Risk C: contacting or charging a client, deleting his photos or video, and until he says
-  otherwise spending his money, public App Store releases and permanently deleting production data.
+- Michael approves these Risk C acts, before they run: charging a client, sending a message to a real client's
+  inbox, deleting his photos or video, permanently deleting production data and spending his money.
 
 ## Changing the rules
 - When Michael changes a rule in chat, it applies at once: write it into its file before acting on it, following
