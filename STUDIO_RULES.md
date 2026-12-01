@@ -605,8 +605,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   until the Worker code that stops using it is live (portal `docs/runbooks/github-deploy.md`, "Batched Worker
   deploys").
 - Use the `cloudflare` plugin server
-  (search, docs, execute, whoami) for the account and Wrangler inside a repo; `rls-linear parity` checks that the plugin
-  is on. Do not rely on a claude.ai Cloudflare connector, which belongs to one account. If a session has no `cloudflare`
+  (search, docs, execute, whoami) for the account and Wrangler inside a repo; the plugin is on per project (a Cloudflare repo's
+  own `.claude/settings.json`) and off at user scope, which `rls-linear parity` checks (Michael, 2026-12-01, ROC-5749:
+  "Yes, do it"). Do not rely on a claude.ai Cloudflare connector, which belongs to one account. If a session has no `cloudflare`
   plugin server, say so and use Wrangler. To read account state without a sign-in (plans, subscriptions, notifications,
   any read), use the read-only account token "Claude read-only" in `~/.config/rls/cloudflare-read-token` (Michael,
   2026-12-01), sent as a Bearer header from a shell variable (`IFS= read -r T < file`); never print it.
