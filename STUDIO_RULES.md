@@ -54,7 +54,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   where the repo's landing train is on (rls-linear `config/train.json`) and lands it at once elsewhere. How each repo
   lands, batches and checks: `rules/landing.md`. A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
   merges, arms auto-merge, marks work ready or runs a workflow; it pushes its branch, opens a draft pull request and
-  reports, and its lead lands it.
+  reports, and its lead lands it. That draft pull request is the mailbox: a lead that starts a cloud lane runs
+  `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30).
 - A small Risk A or B fix needs no Linear issue; its commit message is the record.
 - Michael approves Risk C: contacting or charging a client, deleting his photos or video, and until he says
   otherwise spending his money, public App Store releases and permanently deleting production data.
@@ -547,6 +548,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   A landing, or the train where a repo's train is on, posts each branch's result, red or green, on its issue and to
   anyone waiting on it, and a red result sends the branch back there. A cloud session marks nothing ready (machine
   CLAUDE.md, "Work list").
+- Cloud lanes report on their draft pull request, the mailbox (Michael, 2026-11-30: "Proceed as recommended"): a lead
+  that starts a cloud lane runs `rls-linear cloud-watch` in the background and answers on the pull request, with a
+  SendMessage to the lane plus the same text as a comment starting `Lead:`. A cloud session cannot message back.
 - Previews, started on demand by an agent or Michael, private behind Cloudflare Access, the build only ("Branch previews
   (Recommended)", "Build only", "Agent or you, on demand (Recommended)"). Web sites (Client Portal, website, the
   design system doc site, docs): one preview per branch, brought up to date with main first, plus one combined preview
