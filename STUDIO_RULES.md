@@ -406,8 +406,14 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   commit on the session's own Mac (config/train.json `markCheck`: the design system's `scripts/quick.sh`;
   claude-plugins' stale-copy, skill-budget, hook-wrapper, public-rules-text and `plugin validate --strict` steps; the Swift kit's shellcheck and
   validate steps; ROC-5341). A failure
-  leaves the branch unmarked and costs no GitHub run. No check runs on GitHub for a branch alone before it is marked
-  ready (Michael, 2026-11-25: "Drop now - but note to check and see if it actually is improved after we try a few").
+  leaves the branch unmarked. Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
+  runner in place of the session's Mac (Michael, 2026-11-30, pipeline audit: "Mark check off laptop (Recommended)";
+  ROC-5670): the rebase and its guards stay on the Mac, land pushes the rebased commit to
+  `train/mark/<branch>/<sha12>`, dispatches the workflow there with the same command and `RLS_MARK_BASE`, reads its
+  run through rls-gh, and marks ready only on its pass; the Mac runs it only when GitHub cannot (dispatch refused, no
+  runner for 10 minutes, a run cancelled), and `RLS_MARK_LOCAL=1` keeps it there for one landing. No other check runs on
+  GitHub for a branch alone before it is marked ready (Michael, 2026-11-25, of a precheck that ran every Verify lane:
+  "Drop now - but note to check and see if it actually is improved after we try a few").
   After the first 10 landings on this flow, `rls-linear train measure <repo>` compares ready-to-main time, runner
   minutes and send-backs with `docs/landing-checks/measurements-2026-11-25.md`, and the result goes on ROC-5071.
 - Landing: one check per branch, scoped by the paths the branch changes. Where a repo has a lane map (the design
