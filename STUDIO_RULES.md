@@ -179,8 +179,10 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 ### The 2026-11-28 reset (wins over anything below that disagrees)
 Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugins
 `docs/audits/2026-11-28-pipeline-5x/README.md`):
-- Any pipeline mechanism that does not support the work may be frozen, retired or rebuilt; build only what is needed.
-  No new mechanism lands unless it replaces or deletes an older one.
+- Any pipeline mechanism that does not support the work may be frozen, retired or rebuilt. Build the mechanisms the
+  work needs, improved rather than settled for (Michael, 2026-12-01: "id rather build out proper improved machinery
+  and mechanisms than settle"); where a new one does the job of an older one, it replaces it rather than running
+  beside it (2026-11-28: "I'd rather retire previous attempts and rebuild working pipeline mechanisms").
 - Every train repo lands each ready branch alone (`"each": true`), all at once, with no batching, halving, look-ahead
   hold or main-red pause; the retirements listed under "Retiring the batch machinery" below go now, without waiting
   for a measurement.
