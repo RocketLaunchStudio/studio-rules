@@ -607,7 +607,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 - Use the `cloudflare` plugin server
   (search, docs, execute, whoami) for the account and Wrangler inside a repo; `rls-linear parity` checks that the plugin
   is on. Do not rely on a claude.ai Cloudflare connector, which belongs to one account. If a session has no `cloudflare`
-  plugin server, say so and use Wrangler.
+  plugin server, say so and use Wrangler. To read account state without a sign-in (plans, subscriptions, notifications,
+  any read), use the read-only account token "Claude read-only" in `~/.config/rls/cloudflare-read-token` (Michael,
+  2026-12-01), sent as a Bearer header from a shell variable (`IFS= read -r T < file`); never print it.
 - Other Cloudflare steps follow `rules/risk-tiers.md`. Paid plans,
   raised limits and permanently deleting production data (a D1 database, KV namespace, R2 bucket or its objects) are
   Risk C: ask Michael in chat first.
