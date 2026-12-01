@@ -95,7 +95,7 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   under /tmp. Run `git status` and `git worktree list` first; if a worktree for your topic exists, resume there. A small
   Risk A or B fix with no issue uses `claude/<topic>`, and its `Next:` and `Open:` trailers are its handoff.
 - `main` moves by fast-forward only, through `rls-linear land` ("Work list" above; its steps:
-  `rules/landing.md`).
+  `rules/landing.md`). The Client Portal is the exception: a pull request with auto-merge (rebase method).
 - After a merge in the portal or website: `rules/deploys.md`, "Merges that deploy".
 - Stop and assess instead of landing if `git log origin/main..HEAD` holds anything but your commits, the main checkout
   has uncommitted work from someone else, a conflict touches code you did not write, or the check fails after updating.
@@ -186,14 +186,15 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   and mechanisms than settle"); where a new one does the job of an older one, it replaces it rather than running
   beside it (2026-11-28: "I'd rather retire previous attempts and rebuild working pipeline mechanisms").
 - Every train repo lands each ready branch alone (`"each": true`), all at once, with no batching, halving, look-ahead
-  hold or main-red pause; the retirements listed under "Retiring the batch machinery" below go now, without waiting
+  hold or main-red pause; the retirements in the "Retired" bullet below go now, without waiting
   for a measurement.
 - A send-back belongs to its issue, not to the session that marked the branch ready: the train fixes mechanical
   failures itself and otherwise hands the issue to a fresh session.
 - Design system changes land at least twice as fast as on 2026-11-28 (ready to main median 23.9 min).
 - Previews and internal builds update at once on every push; a client-facing production deploy goes out when no
   client is active on it, at the most opportune time (`rules/deploys.md`).
-- Worktrees whose work is on main are cleared now, without the 2-day wait.
+- Worktrees whose work is on main are cleared now: by the landing with no wait, by the sweep after the 12-hour floor
+  (below), not the old 2 days.
 
 - Before pushing, confirm three things: the branch is up to date with `origin/main`, the project's check passes on that
   exact state (its landing check: "What a landing checks" below), and
@@ -211,7 +212,8 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   it is far too conveluded as is"), a rebase whose only conflicts `regen` settled, or whose only overlap with main is
   in files the branch also changes, takes the static lane plus each lane the branch's own files reach (main's lane map,
   `scripts/ci-land-mode.mjs`), with the landing turn still held, in place of a second full check. A change to how the
-  checks run still takes every lane. A site-lane failure this lets through is found by the nightly full check on main.
+  checks run still takes every lane. A site-lane failure this lets through is found by the design system's browser checks, which run on main after each
+  doc site deploy (config/train.json `afterLanding`, ROC-5668).
   Where GitHub requires status checks on main (branch protection or a ruleset), the landed commit needs those checks
   green on it: a clean rebase keeps its pass there only as the next bullet but one says. How `land` takes and lets go of the repo's landing turn, rechecks when main moved, gives up and records its
   timings: `rules/landing-turn.md` (read it when a landing waits for the turn, gives up, rechecks or you land by
@@ -220,11 +222,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   earlier commits of the branch (Michael, 2026-11-14, ROC-3240: "All nine, as ranked", approving the pipeline redundancy audit) (the portal's check runs on its pull
   request), then push or open the pull request; a rebase after the full check wastes it. After a rebase that touched
   none of the branch's files, the earlier full-check pass stands once the repo's quick check passes on the rebased
-  commit. Crew Console has no quick check and landing runs no local `crew build` (Michael, 2026-11-11, ROC-2943: "Drop
-  it (Recommended)"); after a clean rebase its landing checks below stand as the quick check, the earlier green
-  `mac-gate` is kept, `land` records it as a green status on the rebased commit, and its push hook accepts land's push
-  (Michael, 2026-11-14, ROC-3273: "Yes, option A"). A rebase that touched the branch's files, or a branch with no green
-  `mac-gate`, still gets one queued full check on the exact commit. On every Crew landing, `land` also runs SwiftLint on the changed Swift files and Crew's
+  commit. Crew Console lands on its quick check, `crew quick-land` (Michael, 2026-11-23, ROC-4723: "Build what it touches
+  (Recommended)"; below), so it takes no queued `mac-gate`; only a change to its check files
+  (`config/gate-files.json`) still gets one queued full check on the exact commit. On every Crew landing, `land` also runs SwiftLint on the changed Swift files and Crew's
   `scripts/run-agent-doctor.sh` (its repo checks plus the mac rail, permission catalog and surface map checks) on a clean
   copy of the exact commit it pushes; a failure, or a Mac without SwiftLint, stops the landing (Michael, 2026-11-12,
   ROC-2995: "Yes - as recommended - intend to add all fixes and improvements suggested.").
@@ -269,10 +269,10 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   where it is. What lands is only what was committed when the check ran. Two cases still stop a landing; land names
   the files, changes nothing, and you commit or finish the edits and land again:
   - main changed a file you have uncommitted edits to, so moving the branch would overwrite them;
-  - the repo's quick command runs in your worktree (claude-plugins, Studio Companion, Iris (formerly Edit-Buddy), Asset Flow, the
-    studio board, and Crew Console's `crew quick-land` on a quick landing; the design system has none) and you have uncommitted edits when it would start,
-    or edit or commit while it runs. Its result would test your edits, not the commit being landed, so it never
-    counts (ROC-3612).
+  - on `land --now`, or in a repo off the train (Studio Companion, Iris (formerly Edit-Buddy), Asset Flow, the studio
+    board), the repo's quick command runs in your worktree (a train landing runs it in the train's own throwaway
+    clone, so your edits never stop it) and you have uncommitted edits when it would start, or edit or commit while it
+    runs. Its result would test your edits, not the commit being landed, so it never counts (ROC-3612).
 - `land` refuses a branch that puts files back the way they were before a recent main commit, which is what a
   `git reset --soft` onto a newer `origin/main` does (ROC-3305). Rebuild such a branch from `origin/main` with only
   your own changes. An undo that is meant uses `git revert <sha>`, or `rls-linear land --allow-revert "<why>"`, which
@@ -330,7 +330,7 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   as `scripts/media.py push` uploads pictures), and its source stays in the shared evidence folder. Michael's Lab marks
   live in the Lab's database, read with `scripts/lab.py inbox`; they are never copied into git. Neither is a piece,
   and neither waits for a check or a landing. The Lab's own code, and every kit part, section and effect it shows,
-  lands as usual. Until `scripts/lab.py` is on main, Lab content stays where it is today.
+  lands as usual.
 - A session that ends with pushed commits not on main lands them or hands them off (Michael, 2026-11-14, ROC-3342:
   "Yes, all five"). A Stop hook (`scripts/unlanded.py stop`) names commits on a `claude/*` branch that are pushed but
   not on main, once per pushed tip in a session; it never asks for a push. A SessionEnd hook notes the session's branch
@@ -340,8 +340,8 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
 - Minor changes land on a secret scan alone, with no test run, in every session (Michael, 2026-11-26: "Yes - and make
   sure this applies to other sessions too - and make sure that it includes other minor changes so we arent running so
   many needless landings"). A minor change is one whose every file is on the minor-change list
-  (`config/quick-only-paths.json` in rls-linear): Markdown anywhere outside source, content, test, fixture and resource
-  folders, and the pictures, PDFs and plain text under `docs/`. `rls-linear land` rebases it, scans its commits with
+  (`config/quick-only-paths.json` in rls-linear): Markdown anywhere outside source, content, site, test, fixture, resource and DocC
+  folders, and the pictures, PDFs, plain text, CSV and TSV files under `docs/`, and everything under `docs/audits/`. `rls-linear land` rebases it, scans its commits with
   gitleaks and lands it; a repo's commit hook runs only the secret scan for it too. Where a repo has a lane map (the
   design system's Verify decide step) that map decides instead; claude-plugins (its tests read the rules and skills)
   and repos whose main requires status checks keep their checks on the exact commit (ROC-3244).
@@ -356,9 +356,9 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
 ### The landing train and previews
 Michael, 2026-11-23, ROC-4676; 2026-11-24, ROC-4889; 2026-11-25, ROC-5071 (his answers word for word there and in
 machine/RULES-HISTORY.md). The train is on for the repos rls-linear `config/train.json` lists (claude-plugins, the
-Swift kit, Crew Console, ATLAS and the design system). Every other repo lands each piece as it finishes with
+Swift kit, Crew Console, ATLAS, RLS Demo and the design system). Every other repo lands each piece as it finishes with
 `rls-linear land` and its current landing check, and no preview exists until built; a session or lead holding several
-finished branches in one of those repos puts them on one batch branch from the latest `origin/main` (each branch's
+finished branches in one of those repos (not the Client Portal, next) puts them on one batch branch from the latest `origin/main` (each branch's
 commits and trailers kept), lands that once, and on red sends the branch at fault back to its issue as the train does
 (Michael, 2026-11-23: "Ban we batch and of these landings together? we have updated rules we adapted you mauy not be
 following"). The Client Portal lands its pull requests one at a time, in order, each with its own
@@ -383,17 +383,17 @@ an independent review yet, so Tier C code there lands only on his yes until a re
 The clock moves to the studio's always-on check Mac, as a plain launchd agent that takes no check slot (Michael,
 2026-11-24, ROC-4889; his words in machine/RULES-HISTORY.md). The clock is `rls-linear train tick` every 30 minutes.
 The check Mac's runs as its `agent` account (LaunchDaemon `com.rocketlaunchstudio.train.agent`, installed and checked
-by `machine/train_clock.py`, ROC-4905); the laptop's (rls-linear `config/com.rocketlaunchstudio.train.plist`) stays
-until the check Mac's has run a day (`train_clock.py retire-laptop`). Each repo's `refs/train/clock` (`rls-linear train clock`)
+by `machine/train_clock.py`, ROC-4905). Each repo's `refs/train/clock` (`rls-linear train clock`)
 names the one Mac whose sweeper drives it, so two clocks never sweep one repo; a run on another Mac stands aside while
 `refs/train/running/<mac>` says a run of that repo (or branch) is going there. Each run is recorded on
 the relay (`/health`, `train`; "The relay - though its health needs to be checked to make sure it works"; "Heartbeat +
 fallback (Recommended)"); no run for an hour shows one line on Michael's next prompt and in the 06:45 report, and
-any session may run `rls-linear train run --force` in the repo meanwhile; while the clock is down, marking a branch
-ready starts the train for it at once.
+any session may run `rls-linear train run --force` in the repo meanwhile. Marking a branch ready starts its own
+run at once, whether the clock is up or down.
 Each train and land run names the rls-linear code it runs (version and commit) on its first line and on its rows
 (ROC-5351). A train run that finds the plugin on disk moved on since it started (a sync) finishes the round in hand,
-sends nobody back on the old code, and hands the rest to a fresh run on the new code.
+sends nobody back on the old code, and hands the rest to a fresh run on the new code. A code failure the old run
+found is recorded as handed over, and the fresh run sends the same tree back without checking it again (ROC-5364).
 The train clears its own branches (ROC-5324): after a run it deletes its `train/*` stack and the `land/<stack>/*` CI
 refs, `rls-linear land` deletes the `land/<branch>/<sha>` refs it pushed once main holds them, and `train tick` runs
 `train tidy-refs` every two hours, which deletes `land/*` and `train/*` branches already on main and archives (to
@@ -410,12 +410,14 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   when it conflicts or undoes main's work, and runs the repo's mark-time check once on a clean copy of the rebased
   commit on the session's own Mac (config/train.json `markCheck`: claude-plugins' stale-copy, skill-budget, hook-wrapper, public-rules-text and `plugin validate --strict` steps; the Swift kit's shellcheck and
   validate steps; ROC-5341). A failure
-  leaves the branch unmarked. The design system has no mark-time check (Michael, 2026-11-30, ROC-5703: "Retire it
+  leaves the branch unmarked. Before that check, a repo's `markRegen` generator (claude-plugins: `package_account_skills.py
+  --plugin`) runs on a clean copy of the rebased commit, and land commits whatever it changes on the branch, so a stale
+  generated copy is rebuilt instead of refused (ROC-5883). The design system has no mark-time check (Michael, 2026-11-30, ROC-5703: "Retire it
   (Recommended)"): every fault it caught was also caught by the landing's GitHub Verify; `scripts/quick.sh` stays an
   optional local check, and a conflict shows when the train rebases. A repo with no mark-time check still gets the
   train's own guards at the mark, without a rebase: the revert guard, and (unless the repo settles conflicts with
-  `onConflict`) a conflict with main, so neither costs a train round later (ROC-5877). Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
-  runner in place of the session's Mac (Michael, 2026-11-30, pipeline audit: "Mark check off laptop (Recommended)";
+  `onConflict`) a conflict with main, so neither costs a train round later (ROC-5877). No repo in config/train.json names `markCheckWorkflow` today, so every mark-time check runs on the
+  session's Mac; where one does, that check runs on a GitHub runner in place of it (Michael, 2026-11-30, pipeline audit: "Mark check off laptop (Recommended)";
   ROC-5670): the rebase and its guards stay on the Mac, land pushes the rebased commit to
   `train/mark/<branch>/<sha12>`, dispatches the workflow there with the same command and `RLS_MARK_BASE`, reads its
   run through rls-gh, and marks ready only on its pass; the Mac runs it only when GitHub cannot (dispatch refused, no
@@ -434,7 +436,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   session ("Whole check on landing (Recommended)"), take their whole check on every landing: there the landing is the
   ending.
 - The ending: the full check runs only there (Michael, 2026-11-25, ROC-5071: "Only at the ending (Recommended)"),
-  never after a landing. Nightly, on each quick-landing repo's main, started by the relay, not GitHub's schedule
+  not after each landing; the two exceptions are a landing while main's full check is red (below) and the design
+  system's browser checks, which run on main after each doc site deploy (Michael, 2026-11-30: "On main after landing
+  (Recommended)"). Nightly, on each quick-landing repo's main, started by the relay, not GitHub's schedule
   (`rls-linear main-watch <repo>`, which skips a main that has not moved since its last green); before a web kit
   release (the Swift kit releases from its nightly full check, above) and anything else that reaches clients, crew or
   the public (a production deploy or promotion, TestFlight
@@ -461,10 +465,10 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   (a re-marked commit is simply checked again; `land --again` stays for landings outside the train); lane probes on
   main (`laneProbe`); the main-red pause, its probe (`rls-linear train probe`, `mainCheck`) and the confirmed-red
   hold. What stays: the mark-time check, the flaky-test quarantine, the guard below that sends nobody back for main's
-  own failure, and one fixer for a red main. The laptop clock goes once the always-on Mac's clock has run a day
-  (`machine/train_clock.py retire-laptop`, ROC-4905).
+  own failure, and one fixer for a red main.
 - A red check on a branch: the branch goes back to its issue through the returns desk (bullet "How a send-back
-  reaches a session" below; "Back to its issue (Recommended)"). It reads the failing lanes and tests from the log (the first
+  reaches a session" below; "Back to its issue (Recommended)"), unless the train keeps it ready: the failure is main's
+  own, a known machine or GitHub fault, or a flake that passes its named re-run (the three bullets below). It reads the failing lanes and tests from the log (the first
   failing test, never a passing test whose name holds the word "error"); the names of a check's own runner scripts
   are no evidence that the failure is the branch's (config/train.json `runnerFiles`).
 - Flaky tests (Michael, 2026-11-25, ROC-5071: "Yeah quarantine - and assess if what we are resting is flawed and if
@@ -482,9 +486,10 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 - When main itself is red (ROC-4944) (Michael, 2026-11-26, ROC-5124: "Pause goes, guard stays (Recommended)"). A repo
   whose full check posts a commit status on main (config/train.json `fullCheckStatus`; the design system's
   `full-check`) is judged by that status. While it is red, nobody is sent back for a failure whose failing tests all
-  fail on main too: that branch stays ready, and every other ready branch goes on landing. The landing of main's fix
-  (the main-fix holder's branch, or a needs-main mark) starts main's full check again; no other landing does, and
-  none starts one while a session holds main's fix (ROC-5071).
+  fail on main too: that branch stays ready, and every other ready branch goes on landing. While it is red, a landing
+  starts main's full check again, as the landing may be its fix; while a session holds main's fix, only a landing that
+  carries the holder's work (its branch, or a needs-main mark) does. While main is green no landing starts one
+  (ROC-5071).
 - One fixer for a red main (ROC-4951) (Michael, 2026-11-24, ROC-4889: "Write it (Recommended)"). Before building anything for a red main, run `rls-linear main-fix show`. If a
   session holds main's fix, reach it on its issue and build nothing for main's red unless it hands the fix over. If
   nobody does, take it first with `rls-linear main-fix claim --issue ROC-<n>` (a `land --needs-main` while main is red
@@ -512,10 +517,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   `references/finish-and-git.md`). A mark with no proof lands to Todo for the next session to prove.
 - How a send-back reaches a session: the returns desk (Michael, 2026-11-28: "Returns can go to the Issue";
   `scripts/returns_desk.py`). The old way addressed the session on the ready mark and waited for it, and that session
-  had usually ended: 19 returns sat over 4 hours with nobody on them. Nothing waits on that session now. The train
-  first retries a branch that conflicts only with an earlier branch of its own stack and applies to main alone, on the
-  new main, once. A conflict in `land`'s own rebase onto main (main moved after the stack was built) is tried once more
-  on fresh main too (ROC-5355). Then every send-back goes to the returns desk:
+  had usually ended: 19 returns sat over 4 hours with nobody on them. Nothing waits on that session now. A conflict in
+  `land`'s own rebase onto main (main moved after the stack was built) is tried once on fresh main (ROC-5355). Then
+  every send-back goes to the returns desk:
   1. A mechanical failure is fixed by the train and retried once, with nothing written on the issue: a branch behind
      main that rebases cleanly onto fresh main, a conflict only in a repo's generated files (main's copy taken and the
      generator re-run), or a stale generated copy (the generator re-run on the branch). The generated files and their
@@ -532,6 +536,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
      fix issue is delegated.
   5. A superseded return is closed: when a branch lands, the send-back record of every other branch for the same
      issue is cleared, and a return whose issue is already Done is cleared at once.
+  6. A return parked on a shared cause (step 4) is rebased and marked ready again once its fix issue's commit reaches
+     main or the fix issue is closed (`requeue_parked`, ROC-5520); every sweeper tick runs it.
   Each send-back also gets a class from its first error; a class seen on a second branch gets one fix issue (marked
   `Send-back class:`), later hits comment on it and add its `Try next:` line to the return, a hit after its fix
   reopens it, and a fix that held 7 days is said once. `rls-linear train classes [repo] --apply` classes the
@@ -547,7 +553,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   full gate and launch check run nightly and before TestFlight builds, and main stops requiring the gate ("Quick land,
   full nightly (Recommended)", "Own train now (Recommended)"). After the fold it rides the design system's train in
   its own lane. Built 2026-11-30 (ROC-4904): its quick check is `scripts/quick-land`, its daily is main-watch's, and
-  `land` keeps the full gate only while main's ruleset still requires `gate / gate`.
+  `land` reads main's ruleset at landing time and keeps the full gate only if it requires a status check again; none is
+  required today.
 - Crew Console's quick check is lint, the agent doctor and a Debug build of only the targets a change touches;
   backend and docs changes build nothing ("Build what it touches (Recommended)").
 - A finishing session marks its branch ready and never waits ("Should depend on the nature of the agent, and if its a
