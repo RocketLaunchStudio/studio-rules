@@ -188,6 +188,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
 - Every train repo lands each ready branch alone (`"each": true`), all at once, with no batching, halving, look-ahead
   hold or main-red pause; the retirements in the "Retired" bullet below go now, without waiting
   for a measurement.
+- A repo whose `config/train.json` entry sets `maxLandingChecks` starts a full landing check only while fewer other
+  landing checks run or wait on GitHub, up to 30 minutes, and never holds back a second check that holds the shared
+  turn. The design system takes 2 (Michael, 2026-12-01, ROC-5702: "Yes, do step 2").
 - A send-back belongs to its issue, not to the session that marked the branch ready: the train fixes mechanical
   failures itself and otherwise hands the issue to a fresh session.
 - Design system changes land at least twice as fast as on 2026-11-28 (ready to main median 23.9 min).
