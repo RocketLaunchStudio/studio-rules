@@ -403,10 +403,11 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 - Working (branch commits, Debug builds, previews, builds for Michael's own devices): the build only.
 - Marking ready: `rls-linear land` rebases the branch on origin/main in a throwaway copy, refuses it, naming the files,
   when it conflicts or undoes main's work, and runs the repo's mark-time check once on a clean copy of the rebased
-  commit on the session's own Mac (config/train.json `markCheck`: the design system's `scripts/quick.sh`;
-  claude-plugins' stale-copy, skill-budget, hook-wrapper, public-rules-text and `plugin validate --strict` steps; the Swift kit's shellcheck and
+  commit on the session's own Mac (config/train.json `markCheck`: claude-plugins' stale-copy, skill-budget, hook-wrapper, public-rules-text and `plugin validate --strict` steps; the Swift kit's shellcheck and
   validate steps; ROC-5341). A failure
-  leaves the branch unmarked. Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
+  leaves the branch unmarked. The design system has no mark-time check (Michael, 2026-11-30, ROC-5703: "Retire it
+  (Recommended)"): every fault it caught was also caught by the landing's GitHub Verify; `scripts/quick.sh` stays an
+  optional local check, and a conflict shows when the train rebases. Where config/train.json also names `markCheckWorkflow`, that check runs on a GitHub
   runner in place of the session's Mac (Michael, 2026-11-30, pipeline audit: "Mark check off laptop (Recommended)";
   ROC-5670): the rebase and its guards stay on the Mac, land pushes the rebased commit to
   `train/mark/<branch>/<sha12>`, dispatches the workflow there with the same command and `RLS_MARK_BASE`, reads its
