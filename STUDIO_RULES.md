@@ -562,6 +562,10 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 ## Deploys and Cloudflare
 - Deploy only through the repo's own deploy script or CI workflow, never by calling a deploy tool directly or skipping
   its checks. This covers publishing a Worker or Pages build.
+- The Linear relay Worker is deployed by the session that lands a Risk A or B relay change, without asking: `npm run
+  deploy` from a checkout at relay main (it runs the relay's checks first), then `/health` must show that commit as the
+  Worker's with `behindMain` false (Michael, 2026-11-30, ROC-5629; machine/RULES-HISTORY.md, "2026-11-30, relay
+  deploys").
 - Client Portal edge functions deploy automatically after a green CI run on main, through the Deploy workflow, which
   keeps its live-source check. A function counts as changed when its folder, or a `_shared` file it imports directly
   or through other shared files, changed since the commit in its `live/functions/<name>` tag. A Tier C function
