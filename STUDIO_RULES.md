@@ -455,7 +455,13 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   line and a red one goes back having held no turn; the turn is then taken only to rebase and fast-forward, and a
   check runs under it only after an overlap or a conflict, as the second of the two full checks (land.py
   `CHECK_FIRST_REPOS`; the turn wait before the first check was a third of its landing time, 26 to 28 Nov).
-  Elsewhere the first check takes the turn for its rebase and push, then lets it go. The 30-minute sweeper starts
+  Elsewhere the first check takes the turn for its rebase and push, then lets it go. Iris (edit-buddy), which
+  lands outside the train on its quick check, checks first too (Michael, 2026-12-01, ROC-5889: "Yes, all four"):
+  `rls-linear land` runs `scripts/verify --land` on the rebased commit before it takes this Mac's landing line, then
+  takes the line only to re-fetch and push. Main unchanged lands that exact commit with no second check; a moved main
+  runs the quick check again under the line, as a quick landing checks the commit it lands (land.py
+  `QUICK_CHECK_FIRST_REPOS`; the next Iris landing waited behind the check with the line held, p90 206 to 352 s, 28
+  Nov to 1 Dec). The 30-minute sweeper starts
   one run per ready branch not already landing. Nothing runs while a freeze is on; `--now` lands one branch at once
   outside the train. Why one at a time: batches took a median 78 minutes from ready to main, the same 29 branches one
   by one 10.5 (2026-11-18 to 25).
