@@ -516,8 +516,11 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   notes it on the failure ledger; the issue asks whether the test is flawed and can be dropped or rewritten. A
   quarantined test still runs on every landing and reports, but cannot send work back; the nightly full check and
   every release run it strictly. The list is `refs/train/quarantine` on the repo, written only by the train or by hand
-  (`rls-linear train quarantine` lists, adds and removes; adding again renews the 7 days; never a whole lane or a
-  whole test file); the design system's Verify reads it (main's copy of `scripts/verify_quarantine.mjs`).
+  (`rls-linear train quarantine` lists, adds and removes; adding again renews the 7 days; never a whole lane, a whole
+  test file or a whole step); the design system's Verify reads it (main's copy of `scripts/verify_quarantine.mjs`).
+  An entry excuses only the one test it names, so another failure in the same step still fails; a hand-set `--branch`
+  list narrows it to those branches, and the branches the train saw the flake on (`seenOn`) narrow nothing
+  (ROC-5354). The design system's judge still honours older step entries until they lapse (the last on 2026-12-09).
 - When main itself is red (ROC-4944) (Michael, 2026-11-26, ROC-5124: "Pause goes, guard stays (Recommended)"). A repo
   whose full check posts a commit status on main (config/train.json `fullCheckStatus`; the design system's
   `full-check`) is judged by that status. While it is red, nobody is sent back for a failure whose failing tests all
