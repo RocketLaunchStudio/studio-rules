@@ -235,7 +235,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   none of the branch's files, the earlier full-check pass stands once the repo's quick check passes on the rebased
   commit. Crew Console lands on its quick check, `crew quick-land` (Michael, 2026-11-23, ROC-4723: "Build what it touches
   (Recommended)"; below), so it takes no queued `mac-gate`; only a change to its check files
-  (`config/gate-files.json`) still gets one queued full check on the exact commit. On every Crew landing, `land` also runs SwiftLint on the changed Swift files and Crew's
+  (`config/gate-files.json`) still gets one queued full check on the exact commit. In a repo that lands on its quick check, a lockfile (`Package.resolved`) that moved on main under a branch that changes none is a rebase like any other: the quick check on the rebased commit stands, with no second full check. A branch that changes a lockfile itself keeps its one full check, and the train takes such branches in one repo one at a time (Michael, 2026-12-02, ROC-6067: "Both (Recommended)"). On every Crew landing, `land` also runs SwiftLint on the changed Swift files and Crew's
   `scripts/run-agent-doctor.sh` (its repo checks plus the mac rail, permission catalog and surface map checks) on a clean
   copy of the exact commit it pushes; a failure, or a Mac without SwiftLint, stops the landing (Michael, 2026-11-12,
   ROC-2995: "Yes - as recommended - intend to add all fixes and improvements suggested.").
