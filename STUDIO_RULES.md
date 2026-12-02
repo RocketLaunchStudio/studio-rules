@@ -332,6 +332,14 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   handoff, another session, or the end of a session that leaves work unlanded. Land once per piece. A branch push runs
   no CI: `rls-linear land` starts the check on the commit it lands (Michael, 2026-11-17: "Yes, stop it", ending CI on
   branch pushes and the push after each step; ROC-3342).
+- Batch landings: this is a one-person studio (Michael, 2026-12-02: "Yes - write and then test or monitor its behavior
+  to prove it works well", approving this text after asking for "the best method that allows for iteration without
+  bloating our pipeline, making several more changes before we actually ship and waste time on landings that arent
+  necessary for a single person dev team"). A landing costs 10 to 25 minutes of checks and queue, so land only when
+  the change is worth shipping. A piece is a finished change Michael will notice or use: an approved look, a working
+  feature, a fixed bug, a finished tool. Small fixes found along the way ride with the piece in hand; otherwise they
+  collect on one branch per repo per session and land together when that session's work in the repo ends. Never land
+  to show progress, to save work (push the branch instead) or only to close an issue.
 - Tune on the branch, land on approval, in every product (Michael, 2026-12-02: "Yes, every product (Recommended)",
   asked whether agents in every product should tune on a branch and land only once he approves a piece, the way the
   website has worked since ROC-5976). Work Michael judges by looking (a part, a screen, a page, a flow) is tuned on its
@@ -340,8 +348,9 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   preview. A piece of such work is what he approves, and it lands once, after his yes. Never land a round to show it to
   him. Work he does not judge by looking (tools, fixes, tests, the pipeline) lands once per finished piece, by itself,
   as before.
-- Land before the piece is finished only when a session about to branch from `origin/main` needs the change, or
-  `rls-ds` or the Decide site must carry a ruling or part Michael has already approved. Work in progress is never
+- Land before the piece is finished only when another session is blocked on the change (one about to branch from
+  `origin/main`, for example), Michael asked to use it now, or `rls-ds` or the Decide site must carry a ruling or part
+  Michael has already approved. Work in progress is never
   landed to show it in `rls-ds` or the Decide site. A page republish, a repo copy of an artifact or a status-log line is
   not a piece.
 - The design system's Lab is not landed (Michael, 2026-11-30, asked whether Lab content and marks may skip the train:
