@@ -54,7 +54,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   `rules/risk-tiers.md`.
 - Finished Risk A and B work lands on main by itself, without waiting for "land it": `rls-linear land` marks it ready
   where the repo's landing train is on (rls-linear `config/train.json`) and lands it at once elsewhere. How each repo
-  lands, batches and checks: `rules/landing.md`. A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
+  lands, batches and checks: `rules/landing.md`. Work Michael judges by looking is tuned on its branch on a live view
+  and lands once, when he approves the piece; never land a round to show it to him (`rules/landing.md`, "When to
+  check, push and land"). A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
   merges, arms auto-merge, marks work ready or runs a workflow; it pushes its branch, opens a draft pull request and
   reports, and its lead lands it. That draft pull request is the mailbox: a lead that starts a cloud lane runs
   `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30). The one exception
@@ -330,9 +332,18 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   handoff, another session, or the end of a session that leaves work unlanded. Land once per piece. A branch push runs
   no CI: `rls-linear land` starts the check on the commit it lands (Michael, 2026-11-17: "Yes, stop it", ending CI on
   branch pushes and the push after each step; ROC-3342).
-- Land before the piece is finished only when a reader needs the change on main now: `rls-ds`, the Decide site, or a
-  session about to branch from `origin/main`. A page republish, a repo copy of an artifact or a status-log line is not
-  a piece.
+- Tune on the branch, land on approval, in every product (Michael, 2026-12-02: "Yes, every product (Recommended)",
+  asked whether agents in every product should tune on a branch and land only once he approves a piece, the way the
+  website has worked since ROC-5976). Work Michael judges by looking (a part, a screen, a page, a flow) is tuned on its
+  branch for as many rounds as it takes, and he reviews each round on a live view: a dev server in the Claude app's
+  browser pane, a simulator panel, a SwiftUI preview or RenderPreview picture, a hot-reloaded Debug build, or a branch
+  preview. A piece of such work is what he approves, and it lands once, after his yes. Never land a round to show it to
+  him. Work he does not judge by looking (tools, fixes, tests, the pipeline) lands once per finished piece, by itself,
+  as before.
+- Land before the piece is finished only when a session about to branch from `origin/main` needs the change, or
+  `rls-ds` or the Decide site must carry a ruling or part Michael has already approved. Work in progress is never
+  landed to show it in `rls-ds` or the Decide site. A page republish, a repo copy of an artifact or a status-log line is
+  not a piece.
 - The design system's Lab is not landed (Michael, 2026-11-30, asked whether Lab content and marks may skip the train:
   "Yes, publish without landing (Recommended)"; and "Database, no git copy (Recommended)"). Lab content (reference
   demos, their item lists and page demos) goes live by the design system's upload script (`scripts/lab.py publish`,
