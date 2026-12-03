@@ -127,6 +127,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   to start a session exists, then stops (Michael, 2026-11-18, ROC-3917: "Hand off at boundaries (Recommended)";
   2026-11-22, "Every session"; 2026-11-22, handoff audit: "Yes, rewrite it (Recommended)").
   How the hooks nudge a handoff, with Michael's answers: the linear skill's `references/handing-off.md`.
+- A whole thread (a lead, its linked sessions, their issues and loose items) moves to a new lead, on this account or
+  another, only with `/rls-linear:hand-off-lead` and `/rls-linear:take-over`, never by prompt alone; the move is done
+  when `rls-linear takeover ROC-n --check` passes (Michael, 2026-12-03, ROC-6311: "do it accurately without error").
 - Anything a second session needs (a contract, a spec, a check script, a fixture) goes in the repo and is pushed the
   day it is written, never only in a scratch, temp or notes folder that ends with the session. Evidence dumps, tool
   output, logs, renders and one-off research code are not such things: they go to the shared evidence folder or the NAS
