@@ -35,7 +35,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   not from memory, a log or a note. Say what you did not check, say "unverified" for a fact you could not check,
   and take no hard-to-undo step on it.
 - For anything judged by looking (layout, styling, a user flow), screenshot the current state before planning, and
-  afterwards show a screenshot plus the exact URL or path to open.
+  afterwards show a screenshot plus the exact URL or path to open. While iterating, one screenshot at the width in
+  work is enough. The full before-and-after set (desktop and phone widths, Chromium and WebKit) is taken only when
+  publishing live, when the person asks, or when the agent strongly recommends it and says why (Michael, 2026-12-01: "We dont need a new before and after and chrome and safari and iphone and desktop breakpoints on every change, only when publishing live or upon request or strongly recommended by the agent").
 - Before deleting or overwriting anything that looks unused, check what depends on it and whether another branch holds a
   newer version. Adapt it rather than delete it.
 - No emojis in product or UI text. No em dashes in prose.
