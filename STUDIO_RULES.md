@@ -100,7 +100,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   under /tmp. Run `git status` and `git worktree list` first; if a worktree for your topic exists, resume there. A small
   Risk A or B fix with no issue uses `claude/<topic>`, and its `Next:` and `Open:` trailers are its handoff.
 - `main` moves by fast-forward only, through `rls-linear land` ("Work list" above; its steps:
-  `rules/landing.md`). The Client Portal is the exception: a pull request with auto-merge (rebase method).
+  `rules/landing.md`). The Client Portal is the exception: a pull request with auto-merge (rebase method);
+  claude-plugins and RLS Demo too, in a pilot from 2026-12-02 (ROC-6150, `rules/landing.md`).
 - After a merge in the portal or website: `rules/deploys.md`, "Merges that deploy".
 - Stop and assess instead of landing if `git log origin/main..HEAD` holds anything but your commits, the main checkout
   has uncommitted work from someone else, a conflict touches code you did not write, or the check fails after updating.
@@ -241,8 +242,13 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   ROC-2995: "Yes - as recommended - intend to add all fixes and improvements suggested.").
 - The Client Portal's full check is GitHub's "CI passed" in full mode on the pull request's head, with no Mac job: push,
   open the pull request at once and turn on auto-merge.
-- Only a repo whose `main` requires a pull request (the Client Portal: `PR_REPOS` in `land.py`) lands by
-  pull request, after its own check is green, with auto-merge (rebase method) and Auto-fix on unless the diff touches a
+- Pull request pilot (ROC-6150, from 2026-12-02, on Michael's go-ahead for Phase B of ROC-6137): claude-plugins and RLS
+  Demo land by pull request as the portal does, their trains off (`"pullRequest": true` in `config/train.json`). Plain
+  `land` runs claude-plugins' mark-time steps (`markRegen`, `markCheck`) first, then opens the pull request, arms
+  auto-merge and waits for GitHub's merge. Main's branch protection requires `checks` (claude-plugins) or `gate / gate`
+  and `launch` (RLS Demo), each bound to GitHub Actions. After a week measured against the train, Michael decides.
+- Only a repo whose `main` requires a pull request (the Client Portal: `PR_REPOS` in `land.py`; in the pilot below,
+  claude-plugins and RLS Demo) lands by pull request, after its own check is green, with auto-merge (rebase method) and Auto-fix on unless the diff touches a
   Tier C path in `rules/risk-tiers.md`. A Tier C path never gets auto-merge. `land` then releases the landing turn and
   watches the pull request until GitHub merges it or a required check fails (ROC-3401): it prints "Landed: <pull
   request> merged" and exits 0, or names each failing job with its link, notes the failure on the ledger (ROC-3253)
@@ -384,8 +390,8 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
 
 ### The landing train and previews
 Michael, 2026-11-23, ROC-4676; 2026-11-24, ROC-4889; 2026-11-25, ROC-5071 (his answers word for word there and in
-machine/RULES-HISTORY.md). The train is on for the repos rls-linear `config/train.json` lists (claude-plugins, the
-Swift kit, Crew Console, ATLAS, RLS Demo and the design system). Every other repo lands each piece as it finishes with
+machine/RULES-HISTORY.md). The train is on for the repos rls-linear `config/train.json` lists (the Swift kit, Crew
+Console, ATLAS and the design system; claude-plugins and RLS Demo land by pull request in the pilot, ROC-6150). Every other repo lands each piece as it finishes with
 `rls-linear land` and its current landing check, and no preview exists until built; a session or lead holding several
 finished branches in one of those repos (not the Client Portal, next) puts them on one batch branch from the latest `origin/main` (each branch's
 commits and trailers kept), lands that once, and on red sends the branch at fault back to its issue as the train does
@@ -600,7 +606,8 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   full nightly (Recommended)", "Own train now (Recommended)"). After the fold it rides the design system's train in
   its own lane. Built 2026-11-30 (ROC-4904): its quick check is `scripts/quick-land`, its daily is main-watch's, and
   `land` reads main's ruleset at landing time and keeps the full gate only if it requires a status check again; none is
-  required today.
+  required today. In the pull request pilot from 2026-12-02 (ROC-6150) it lands by pull request instead, on the full
+  gate and launch check GitHub runs there; quick landing applies again if the pilot ends.
 - Crew Console's quick check is lint, the agent doctor and a Debug build of only the targets a change touches;
   backend and docs changes build nothing ("Build what it touches (Recommended)").
 - A finishing session marks its branch ready and never waits ("Should depend on the nature of the agent, and if its a
