@@ -448,6 +448,10 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
 - Which full check a landing runs: a repo's `macJobs.gate` in `config/projects.json`, else the `landing` object on its
   first row there (`githubChecks`, `localFullCheck`, `pullRequest`, `why`; ROC-6176). Adding a repo to landing is that
   one entry, never an edit to `land.py`.
+- A landing check that differs from main's check (a quick landing, a scoped lane) records both checks' steps in
+  `config/landing-parity.json`, with a reason (an issue or Michael's words) for each of main's steps the landing
+  skips; claude-plugins' `checks` fails otherwise, and when either check changes until the record is read again
+  (`scripts/landing_parity.py`, ROC-6182).
 - Working (branch commits, Debug builds, previews, builds for Michael's own devices): the build only.
 - Marking ready: `rls-linear land` rebases the branch on origin/main in a throwaway copy, refuses it, naming the files,
   when it conflicts or undoes main's work, and runs the repo's mark-time check once on a clean copy of the rebased
