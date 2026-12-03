@@ -277,6 +277,11 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   workflows trigger on `land/**` (ROC-3735), `land` also pushes
   the commit it checks to a new ref `land/<branch>/<sha12>` (never forced) and its checks run on that push. Not
   workflow_dispatch: main's protection does not count a dispatched run's checks.
+- Every `land` run ends with one last stdout line, `LAND RESULT: <outcome> | repo ... | branch ... | sha ... | next:
+  ...`, whatever happened (landed, ready, refused, check failed, rebase conflict, timeout, crash or killed). Read that
+  line for the result; never pipe `land` to `tail`. The same result goes on the landing timing log (`landlog.py`, an
+  `"ev": "result"` line) and on the branch's issue, unless land's Linear step or the train already posts it
+  (`scripts/land_result.py`, ROC-6149).
 - Editing in the worktree while a background `land` runs is safe: a landing never discards an edit or a commit it did
   not make (ROC-2992; twice a stopped landing's `git reset --hard` wiped an hour of edits). It starts only on a clean
   tree, and it never rebases, resolves a conflict or commits in your worktree: the rebase, the repo's `onConflict`
