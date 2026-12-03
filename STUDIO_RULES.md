@@ -247,7 +247,7 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   `land` runs claude-plugins' mark-time steps (`markRegen`, `markCheck`) first, then opens the pull request, arms
   auto-merge and waits for GitHub's merge. Main's branch protection requires `checks` (claude-plugins) or `gate / gate`
   and `launch` (RLS Demo), each bound to GitHub Actions. After a week measured against the train, Michael decides.
-- Only a repo whose `main` requires a pull request (the Client Portal: `PR_REPOS` in `land.py`; in the pilot below,
+- Only a repo whose `main` requires a pull request (the Client Portal: `"landing": {"pullRequest": true}` on its row in `config/projects.json`; in the pilot below,
   claude-plugins and RLS Demo) lands by pull request, after its own check is green, with auto-merge (rebase method) and Auto-fix on unless the diff touches a
   Tier C path in `rules/risk-tiers.md`. A Tier C path never gets auto-merge. `land` then releases the landing turn and
   watches the pull request until GitHub merges it or a required check fails (ROC-3401): it prints "Landed: <pull
@@ -445,6 +445,9 @@ restore command. A landing leaves `refs/train/landed/<branch>` for seven days, s
 Michael, 2026-11-25, ROC-5071: "Almost nothing needs the full check - the only thing that really needs the full check
 would be the ending". One home for which check a change takes; the checks skill says how to run and watch one, and each
 repo's AGENTS.md or CLAUDE.md names its commands and lane map.
+- Which full check a landing runs: a repo's `macJobs.gate` in `config/projects.json`, else the `landing` object on its
+  first row there (`githubChecks`, `localFullCheck`, `pullRequest`, `why`; ROC-6176). Adding a repo to landing is that
+  one entry, never an edit to `land.py`.
 - Working (branch commits, Debug builds, previews, builds for Michael's own devices): the build only.
 - Marking ready: `rls-linear land` rebases the branch on origin/main in a throwaway copy, refuses it, naming the files,
   when it conflicts or undoes main's work, and runs the repo's mark-time check once on a clean copy of the rebased
