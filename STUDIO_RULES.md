@@ -55,7 +55,7 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - Claim the issue you work on, file what you find, finish with proof. Risk tiers: the rls-linear plugin's
   `rules/risk-tiers.md`.
 - Finished Risk A and B work lands on main by itself, without waiting for "land it": `rls-linear land` marks it ready
-  where the repo's landing train is on (rls-linear `config/train.json`) and lands it at once elsewhere. How each repo
+  where the repo's landing train is on (rls-linear `config/train.json`) and lands it at once elsewhere (in claude-plugins and RLS Demo, plain `land` opens a pull request with auto-merge). How each repo
   lands, batches and checks: `rules/landing.md`. Work Michael judges by looking is tuned on its branch on a live view
   and lands once, when he approves the piece; never land a round to show it to him (`rules/landing.md`, "When to
   check, push and land"). A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
@@ -420,7 +420,7 @@ Quick landing: `rls-linear land` runs the quick check for a repo switched on in 
 Where the train is on, plain `rls-linear land` runs the repo's mark-time check (below), pushes the branch, marks that
 commit ready on GitHub (`refs/ready/<branch>`) and starts that branch's own landing run, then returns; `--now` lands one
 branch at once, `--needs-main` marks it ready and lands it in this session.
-`rls-linear train status|run|freeze|unfreeze|quarantine|measure` reads and drives it from any Mac: `run` lands each ready branch alone (`--branch` one only; `--force` is "asked"), on a stack branch in a throwaway
+`rls-linear train status|add|run|freeze|unfreeze|tick|clock|quarantine|measure|wait|tidy-refs|classes` reads and drives it from any Mac: `run` lands each ready branch alone (`--branch` one only; `--force` is "asked"), on a stack branch in a throwaway
 copy through `rls-linear land`'s own flow, so the check, the Tier C guard and the push are the same. Tier C never rides it
 (`rls-linear land --now --approved` with Michael's yes). A fast-forward repo (Crew Console, the website) does not read
 an independent review yet, so Tier C code there lands only on his yes until a record a session cannot forge exists
