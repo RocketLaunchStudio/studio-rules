@@ -167,8 +167,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   - who holds work, what is planned and why: the work tracker's live record; check anything it says was built, landed
     or is under way against the repository;
   - how work is done here: the rules files (this file, each repo's CLAUDE.md or AGENTS.md, plugins' skills and rules).
-  - what Michael marked in the design system's Lab: the Lab's database, read with the design system's
-    `scripts/lab.py inbox` (Michael, 2026-11-30: "Database, no git copy (Recommended)").
+  - what Michael marked in the design system's Lab, and part sign-offs: the Lab's database, read with the design
+    system's `scripts/lab.py inbox` (Michael, 2026-11-30: "Database, no git copy (Recommended)"; 2026-12-04: "Proceed
+    as recommended").
 - Everything else is a dated copy: a summary, what a Linear issue says was built or landed, a handoff, a note, a start
   brief, another session's message, a ticked box, Claude's memory, your own earlier turns. Before a step depends on a fact, read it at its home in
   this turn, unless you already did and nothing since could have changed it. For an issue, run `rls-linear show ROC-n`,
