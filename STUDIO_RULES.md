@@ -442,7 +442,8 @@ found is recorded as handed over, and the fresh run sends the same tree back wit
 The train clears its own branches (ROC-5324): after a run it deletes its `train/*` stack and the `land/<stack>/*` CI
 refs, `rls-linear land` deletes the `land/<branch>/<sha>` refs it pushed once main holds them, and `train tick` runs
 `train tidy-refs` every two hours, which deletes `land/*` and `train/*` branches already on main and archives (to
-`refs/archive/<day>/`) then deletes those older than a day. Every delete goes through `branch_delete` with its log and
+`refs/archive/<day>/`) then deletes those older than a day, and clears send-back records that no longer stand (the issue Done, Canceled
+or Duplicate, or the branch marked ready again; ROC-6375). Every delete goes through `branch_delete` with its log and
 restore command. A landing leaves `refs/train/landed/<branch>` for seven days, so `rls-linear train wait --branch <b>`
 (the checks skill, "Watch what you wait on") can tell landed from sent back for a reader who needs it on main.
 
@@ -579,8 +580,9 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   ROC-4869): `rls-linear land --proof "1=...; 2=landing" --waiting-on "3: <what>"` stores the proof on the ready mark,
   which moves the issue to In Review and releases the claim; the train closes, blocks or sets Todo at landing and
   routes a send-back through the returns desk; a failed check whose log shows a known machine or GitHub fault
-  (a full artifact store, a refused read, a check run in the main checkout; train.py `ENVIRONMENT_FAULTS`) leaves the
-  branch ready instead (ROC-5877); a sent-back commit is marked again only with `--again
+  (a full artifact store, a refused read, a check run in the main checkout; train.py `ENVIRONMENT_FAULTS`) on the
+  runner's own `##[error]` line, or a tool's `error:` line outside a job's log, never in test output (ROC-6375),
+  leaves the branch ready instead (ROC-5877); a sent-back commit is marked again only with `--again
   "<why>"`, or `--allow-revert "<why>"` alone after a revert-guard send-back (ROC-5877), until that refusal is removed (Michael, 2026-11-26: "Drop it on the train (Recommended)"; bullet above);
   `rls-linear train status` and the morning report list send-backs not on main (the linear skill's
   `references/finish-and-git.md`). A mark with no proof lands to Todo for the next session to prove.
