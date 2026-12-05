@@ -20,6 +20,10 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - Write a failing test before a fix only when the change's complexity or sensitivity warrants it: logic with several
   paths, a bug that has come back, or anything touching money, sign-in, client data or production data. Prove simple,
   low-risk changes (copy, styling, an obvious one-line fix) with the repo's check or a screenshot instead.
+- Build from what exists: before a new part, screen, service or helper, search the studio library (`rls-lib search`;
+  `--platform web` in the portal and website), the repo's shared code, then outside code, and build on the best hit
+  or say why none fits. A fix inside existing code skips the search (Michael, 2026-12-05: "using existing code,
+  using methods of verifying and checking work that aren't superfluous").
 - When a failure could happen again, file it with a `Pattern:` line and fix it at the strongest level that works: a
   tool, then a check, then a rule, and a memory note only until one of those exists. A pattern that returns after its
   fix moves up a level.
@@ -43,6 +47,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - No emojis in product or UI text. No em dashes in prose.
 - Run a red team or an extra review pass on a plan or change only when Michael asks. The independent review of code
   that charges a client or sends client email stays (Michael, 2026-12-01: "Only when you ask (Rec.)").
+  This wins over a repo skill or guide that asks for more: a general review (`pr-review-toolkit`, `/code-review`)
+  runs only on his ask, while a repo's one-risk guard agent (shared database, money, media) stays.
 - For details that change between versions (Claude Code, libraries, APIs), check current docs or the lockfile, not
   memory.
 - Batch steps that do not depend on each other. Reads, searches and check commands that can run together go out in
@@ -76,7 +82,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 
 ## Checks and waiting
 - Each repo's `Gate:` line names its full check.
-- Checks follow what a change reaches: the build while working, the full check only at the ending. Which check each
+- Checks follow what a change reaches: the build while working, the full check only at the ending. Never repeat
+  locally what the landing's check runs on the same commit; run locally only the narrow check that covers the change,
+  or a step the landing lacks. Which check each
   step takes, the landing train and previews: `rules/landing.md`, "What a landing checks" and "The landing train and
   previews". Money, sign-in, client data, production data and Michael's only copies of media are tested on every
   landing that reaches them.
