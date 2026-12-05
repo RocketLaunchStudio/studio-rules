@@ -109,24 +109,11 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   has uncommitted work from someone else, a conflict touches code you did not write, or the check fails after updating.
 - Commit trailers: `Purpose:`, with `Refs ROC-n` or `Fixes ROC-n` above them when there is an issue, plus `Next:` and
   `Open:` when work remains. Hand off with `rls-linear handoff`; pick up with `rls-linear pickup`.
-- Hand off at boundaries. A session hands off when Michael changes topic, asks for it, or after a compaction at the
-  end of a piece (the rls-linear hooks say when). A direct follow-on (the same issue or its next step, in the same
-  repo) continues in the same session, except in a session that has run 24 hours since it last loaded its hooks (its
-  start or a resume): it hands off at the end of the piece in hand even when the next piece follows on, and where
-  Michael is typing it recommends the fresh session and carries on if he prefers (Michael, 2026-11-24, ROC-5013:
-  "Yes, write it (Recommended)"; 2026-11-26, ROC-5110: "Proceed as recommended"). A session keeps the hooks and skill
-  text it loaded, even when it calls the Skill tool again; the rules files reload at each compaction. When a skill it
-  loaded changes on main, a hook names that skill's `SKILL.md` once, and the session reads that file and follows it in
-  place of the text it loaded (Michael, 2026-11-26, ROC-5110: "Yes, use Read"). After a landing with Michael present, the report says "landed" in one line and
-  the session does not stop. To hand off, the session writes its handoff (`rls-linear handoff` and the commit
-  trailers; work with no issue and no commits uses `rls-linear handoff --new`) and offers the next piece as a session
-  card from the brief the handoff prints (fresh, never a fork, the model and effort `rules/models.md` picks); where no
-  tool can start a session it gives the copy-paste prompt. It offers the wrap-up's Archive button only when nothing is
-  left, finishes the piece in hand first and never hands off in the middle of a change. A session Michael is not
-  typing in hands off when its piece lands, and may start its own fresh successor from the printed brief where a tool
-  to start a session exists, then stops (Michael, 2026-11-18, ROC-3917: "Hand off at boundaries (Recommended)";
-  2026-11-22, "Every session"; 2026-11-22, handoff audit: "Yes, rewrite it (Recommended)").
-  How the hooks nudge a handoff, with Michael's answers: the linear skill's `references/handing-off.md`.
+- Hand off at boundaries: when Michael changes topic, asks for it, or after a compaction at the end of a piece (the
+  rls-linear hooks say when); a direct follow-on continues in the same session. Finish the piece in hand first, never
+  mid-change. To hand off, run `rls-linear handoff` (`--new` with no issue and no commits) and offer the next piece as
+  a fresh session card from the brief it prints, never a fork. The rule in full, with Michael's words, and how the
+  hooks nudge: the linear skill's `references/handing-off.md`.
 - A whole thread (a lead, its linked sessions, their issues and loose items) moves to a new lead, on this account or
   another, only with `/rls-linear:hand-off-lead` and `/rls-linear:take-over`, never by prompt alone; the move is done
   when `rls-linear takeover ROC-n --check` passes (Michael, 2026-12-03, ROC-6311: "do it accurately without error").
@@ -758,6 +745,10 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
   context, Opus to Sonnet) and pays back after about 12 to 14 requests; of 10 such switches in the 14 days to
   2026-11-19, 4 lost money (Michael, 2026-11-19: "Yes, as recommended"). Forks, offers, proposal starts, presets and cloud starts are
   exempt. The same hook refuses a call without both.
+- A re-check, a "look again later" or a wait on someone else's check is not a new Opus session: it goes on the issue's
+  next pickup or a routine, or, where it must be a session, Sonnet at low effort. Before starting a session on an
+  issue, look at its claim: a live session holds it, so message that session instead of starting a second one
+  (Michael, 2026-12-05, token-savings review: "go ahead and make those suggested fixes").
 - Which work goes where, and how it is checked (Michael, 2026-11-18, ROC-3917: "Yes, land all three", after asking
   that the rule "detail ... which sessions are exceptions and not run on opus - or when or when not to check the work
   of a sonnet agent based on the type of work it performs rather than automatically assuming accuracy"; evidence:
@@ -798,5 +789,10 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
   reviewers at medium instead of one at high, and the lead merges their findings (Michael, 2026-11-25, ROC-5026: "Yes,
   write it (Recommended)"; trial: `docs/token-spend/trial-review-effort-2026-11.md`, medium found 81% of confirmed
   findings against 63% at high, at 65% of the cost). `max` is not used without a measured reason. High wrote about 10%
-  more output per request than medium in a week of transcripts, roughly 2% more cost: it buys care, it is not a
-  savings lever.
+  more output per request than medium in a week of transcripts (21% for Opus subagents in the week to 2026-11-24,
+  `docs/token-spend/effort-2026-11.md`), roughly 2% more cost: it buys care, it is not a savings lever.
+- A second look after fixes reviews only the fix: the re-review gets the first review's findings and the diff of the
+  fixes, runs on Opus at medium, and checks that each finding is fixed and the fix broke nothing near it, not the
+  whole change again. A third round runs only for a blocking finding the second left open (Michael, 2026-12-05,
+  token-savings review: "go ahead and make those suggested fixes"; 117 second rounds cost about $270 in the week
+  measured).
