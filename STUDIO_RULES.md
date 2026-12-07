@@ -214,6 +214,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
 - Batch exception: a train repo with `"batch": true` (ATLAS) lands two or more ready branches that stack cleanly as one
   batch, under one landing check on the combined commit, main still moving by fast-forward; if that check fails, each
   branch is tried alone so a bad one is isolated (Michael, 2026-12-07, ROC-6601: "Yes, start it").
+- Gate fallback: in a repo whose `config/train.json` entry names `gateFallback` (ATLAS), a required GitHub check that
+  has waited more than 15 minutes for a Namespace macOS machine is dispatched once on the studio build Mac's runner,
+  inside that Mac's slot, and its pass lands the branch; the train's row says which path it took (ROC-6601, same words).
 - A repo whose `config/train.json` entry sets `maxLandingChecks` has at most that many landing checks run or wait on
   GitHub at once, first come, first served from a line on GitHub (`land-turn/slot/`, `scripts/landing_slot.py`), with
   no "start anyway"; the sweeper starts no more runs than there are free slots. A second check that holds the shared
