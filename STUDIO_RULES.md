@@ -254,8 +254,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
 - Pull request pilot (ROC-6150, from 2026-12-02, on Michael's go-ahead for Phase B of ROC-6137): claude-plugins and RLS
   Demo land by pull request as the portal does, their trains off (`"pullRequest": true` in `config/train.json`). Plain
   `land` runs claude-plugins' mark-time steps (`markRegen`, `markCheck`) first, then opens the pull request, arms
-  auto-merge and waits for GitHub's merge. Main's branch protection requires `checks` (claude-plugins) or `gate / gate`
-  and `launch` (RLS Demo), each bound to GitHub Actions. After a week measured against the train, Michael decides.
+  auto-merge and waits for GitHub's merge. Main's branch protection requires `checks` (claude-plugins) or `landing
+  check` (RLS Demo, since 2026-12-04, ROC-6402), each bound to GitHub Actions. Michael kept it for RLS Demo (2026-12-07,
+  ROC-6546 round 2: "Keep RLS Demo, judge both on 12-09 (recommended)"); the measured verdict for both is on ROC-6150.
 - Only a repo whose `main` requires a pull request (the Client Portal: `"landing": {"pullRequest": true}` on its row in `config/projects.json`; in the pilot below,
   claude-plugins and RLS Demo) lands by pull request, after its own check is green, with auto-merge (rebase method) and Auto-fix on unless the diff touches a
   Tier C path in `rules/risk-tiers.md`. A Tier C path never gets auto-merge. `land` then releases the landing turn and
@@ -623,14 +624,15 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   also say "freeze <repo>" in chat ("The leading session (Recommended)").
 - RLS Demo is an internal tool only, to be folded into the design system; its landing takes much quicker checks than
   today's full gate on every pull request (Michael, 2026-11-24, ROC-4889: "Undeerstand also that is is exclusively an
-  internal tool - so that it can go through much quicker checks"). It lands on its own train now, without a pull
-  request, on a quick check (static checks, a Debug build of both apps, tests of the packages a change touches); its
-  full gate and launch check run nightly and before TestFlight builds, and main stops requiring the gate ("Quick land,
-  full nightly (Recommended)", "Own train now (Recommended)"). After the fold it rides the design system's train in
-  its own lane. Built 2026-11-30 (ROC-4904): its quick check is `scripts/quick-land`, its daily is main-watch's, and
-  `land` reads main's ruleset at landing time and keeps the full gate only if it requires a status check again; none is
-  required today. In the pull request pilot from 2026-12-02 (ROC-6150) it lands by pull request instead, on the full
-  gate and launch check GitHub runs there; quick landing applies again if the pilot ends.
+  internal tool - so that it can go through much quicker checks"). It lands by pull request (the pilot above,
+  ROC-6150), on a quick check (static checks, a Debug build of both apps, tests of the packages a change touches); its
+  full gate and launch check run nightly and before TestFlight builds ("Quick land, full nightly (Recommended)"; again
+  2026-12-04, ROC-6402: "Quick check, full nightly (Recommended)"). The quick check is `scripts/quick-land`, run by
+  `gate.yml`'s `quick check` job on the CI Mac for each pull request; its `landing check` job, the one main requires,
+  passes when the check chosen passed, and a pull request that touches a check file takes the full gate and launch
+  check instead. Its daily is main-watch's. After the fold it rides the design system's train in its own lane. Its
+  own train (built 2026-11-30, ROC-4904) is off; if the pilot ends, it lands on that train again on the same quick
+  check.
 - Crew Console's quick check is lint, the agent doctor and a Debug build of only the targets a change touches;
   backend and docs changes build nothing ("Build what it touches (Recommended)").
 - A finishing session marks its branch ready and never waits ("Should depend on the nature of the agent, and if its a
