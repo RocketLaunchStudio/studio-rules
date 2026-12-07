@@ -729,7 +729,9 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
   always-loaded or whole-read rule file has a size goal in `plugins/rls-linear/config/rule-size-limits.json`.
   `tests/test_rule_sizes.py` warns when a file passes its goal and names its longest bullets as cut candidates; it
   never fails a landing, and Michael's rulings always land at once. A temporary rule carries `Retire by YYYY-MM-DD`
-  in its text, and the same test fails once that date has passed.
+  in its text, and the same test fails once that date has passed. `scripts/tooling_budget.py` splits the same way:
+  rule text (landing.md, machine CLAUDE.md) past its limit warns, code past its limit still fails until a raise file
+  says why (Michael, 2026-12-07, round 2 Q6: "Rule text warns, scripts stay gated (recommended)").
 - Dated planning notes (`*_2026-*.md`, `SPEC.md`) are history and evidence, not rules. Rules live in the machine-wide CLAUDE.md and the files it cites, in each
   repo's files and in the plugins.
 - Cloud sessions and other AI tools never see the machine-wide CLAUDE.md or `~/.claude`: they read the repo's
