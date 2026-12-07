@@ -17,8 +17,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - Next steps come from live state: read the branch against `origin/main`, the issue and any running job this turn
   before you write a next step or an ask. Ask Michael only before a stop-list act ("Work list"), for a new look (with
   its render) or for a step only he can take; work you can do, do, and say so in the recap. Follow-up work that
-  carries out a decision he made starts at once as its own session and is reported after; a card is only for new work
-  he never asked for. After a plan, one option is "Check it first". Never ask to archive: the app archives sessions
+  carries out a decision he made starts as its own session and is reported after; the app allows a start only on a
+  turn he began, so elsewhere it goes up as a card, or, where a card is refused too, as a brief on the issue
+  (`rls-linear handoff`) named in the report, never around the app's check. New work he never asked for is a card. After a plan, one option is "Check it first". Never ask to archive: the app archives sessions
   idle 7 days.
 - A plan says where each fact came from: checked this turn (name the command or file), a dated copy (name it and its
   date), or unverified (say why and which step will check it). Check every fact the first steps depend on before
