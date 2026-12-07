@@ -556,7 +556,7 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   The train then re-runs the red run's failed jobs once, and re-runs the newest green run before it once. Red again
   on the landing while the green run passes again, with exactly one landing between them: that landing is the culprit.
   The train marks a `git revert` of its commits ready with `--allow-revert`, lands it like any branch, and returns the
-  culprit's issue to Todo with both runs. Green on the re-run: a flake, quarantined as above. Red on both, more than
+  culprit's issue to Backlog, Readiness kept, with both runs. Green on the re-run: a flake, quarantined as above. Red on both, more than
   one landing between them, or a revert that conflicts: no revert; one issue is filed for main's fix. Nothing pauses.
 - One fixer for a red main (ROC-4951) (Michael, 2026-11-24, ROC-4889: "Write it (Recommended)"). Before building anything for a red main, run `rls-linear main-fix show`. If a
   session holds main's fix, reach it on its issue and build nothing for main's red unless it hands the fix over. If
@@ -583,7 +583,7 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   leaves the branch ready instead (ROC-5877); a sent-back commit is marked again only with `--again
   "<why>"`, or `--allow-revert "<why>"` alone after a revert-guard send-back (ROC-5877), until that refusal is removed (Michael, 2026-11-26: "Drop it on the train (Recommended)"; bullet above);
   `rls-linear train status` and the morning report list send-backs not on main (the linear skill's
-  `references/finish-and-git.md`). A mark with no proof lands to Todo for the next session to prove.
+  `references/finish-and-git.md`). A mark with no proof lands to Backlog, Readiness kept, for the next session to prove (Todo is only the Monday planner's, ROC-6548).
 - How a send-back reaches a session: the returns desk (Michael, 2026-11-28: "Returns can go to the Issue";
   `scripts/returns_desk.py`). The old way addressed the session on the ready mark and waited for it, and that session
   had usually ended: 19 returns sat over 4 hours with nobody on them. Nothing waits on that session now. A conflict in
