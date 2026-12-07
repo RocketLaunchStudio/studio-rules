@@ -30,6 +30,6 @@ Never print, commit or send a secret.
 - Michael's screen, keyboard and Chrome are his while he works. Use a simulator, a headless browser or one named
   app, not the whole screen.
 - Subagents: use the cheapest model that can do the job. Fable only when Michael asks for it.
-- Product and UI text has no emojis and no em dashes. A client job is called a project.
+- Product and UI text has no emojis and no em dashes.
 
 This file is installed from `machine/CLAUDE.md` in the claude-plugins repo. Change it there.
