@@ -14,6 +14,11 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   first do the reading and checks that could answer it, and never ask for a fact a tool can check.
 - When a choice is yours and easy to undo, or the person would just pick your recommended option, take it, state the
   assumption in one line, and keep going.
+- Next steps come from live state: read the branch against `origin/main`, the issue and any running job this turn
+  before you write a next step or an ask. Ask Michael only for the Risk C acts, spending his money, a design pick
+  (with its render) or a step only he can take; work you can do, do, and say so in the recap. After a plan, one
+  option is "Check it first". Never ask to archive: the app archives sessions idle 7 days (Michael, 2026-12-07, red
+  team decision 3).
 - A plan says where each fact came from: checked this turn (name the command or file), a dated copy (name it and its
   date), or unverified (say why and which step will check it). Check every fact the first steps depend on before
   presenting the plan.
@@ -23,7 +28,7 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - Build from what exists: before a new part, screen, service or helper, search the studio library (`rls-lib search`;
   `--platform web` in the portal and website), the repo's shared code, then outside code, and build on the best hit
   or say why none fits. A fix inside existing code skips the search (Michael, 2026-12-05: "using existing code,
-  using methods of verifying and checking work that aren't superfluous").
+  using methods of verifying and checking work that aren't superfluous"; his yes, 2026-12-07, red team decision 5).
 - When a failure could happen again, file it with a `Pattern:` line and fix it at the strongest level that works: a
   tool, then a check, then a rule, and a memory note only until one of those exists. A pattern that returns after its
   fix moves up a level.
@@ -119,8 +124,9 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   `Open:` when work remains. Hand off with `rls-linear handoff`; pick up with `rls-linear pickup`.
 - Hand off at boundaries: when Michael changes topic, asks for it, or after a compaction at the end of a piece (the
   rls-linear hooks say when); a direct follow-on continues in the same session. Finish the piece in hand first, never
-  mid-change. To hand off, run `rls-linear handoff` (`--new` with no issue and no commits) and offer the next piece as
-  a fresh session card from the brief it prints, never a fork. The rule in full, with Michael's words, and how the
+  mid-change. To hand off, run `rls-linear handoff` (`--new` with no issue and no commits); when the next piece is
+  already planned on the issue, start it as a fresh session from the brief it prints without asking (a card only
+  where the app refuses the start), never a fork. New work still goes to Michael (2026-12-07, red team decision 6). The rule in full, with Michael's words, and how the
   hooks nudge: the linear skill's `references/handing-off.md`.
 - A whole thread (a lead, its linked sessions, their issues and loose items) moves to a new lead, on this account or
   another, only with `/rls-linear:hand-off-lead` and `/rls-linear:take-over`, never by prompt alone; the move is done
@@ -719,6 +725,11 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
 - In a session he is not in, file the proposal on Linear titled "Proposed rule: ..." (Owner Michael, Ask Product call)
   for the weekly rules review with Monday planning.
 - Existing rules are audited in rounds of up to 30, those without a quote of his first.
+- Size goals (Michael, 2026-12-07, ROC-6546, red team decision 4, replacing the 12-07 exact-byte limits): every
+  always-loaded or whole-read rule file has a size goal in `plugins/rls-linear/config/rule-size-limits.json`.
+  `tests/test_rule_sizes.py` warns when a file passes its goal and names its longest bullets as cut candidates; it
+  never fails a landing, and Michael's rulings always land at once. A temporary rule carries `Retire by YYYY-MM-DD`
+  in its text, and the same test fails once that date has passed.
 - Dated planning notes (`*_2026-*.md`, `SPEC.md`) are history and evidence, not rules. Rules live in the machine-wide CLAUDE.md and the files it cites, in each
   repo's files and in the plugins.
 - Cloud sessions and other AI tools never see the machine-wide CLAUDE.md or `~/.claude`: they read the repo's
@@ -792,11 +803,14 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
   (`docs/token-spend/effort-2026-11.md`). The rls-linear Agent hook refuses a call that passes none, except a fork, a
   web-fetch agent or an agent whose own file pins `effort:` (Michael, 2026-11-24, ROC-5013: "Yes, write it
   (Recommended)"). Low for lookups and sweeps; medium for work from a decided spec; high for bug fixes and anything
-  with edge cases. Opus review agents run at medium; check and audit agents stay at high until a trial covers them. A
-  review that a decision on money, email, sign-in, client data, gates or hooks rests on gets two independent Opus
-  reviewers at medium instead of one at high, and the lead merges their findings (Michael, 2026-11-25, ROC-5026: "Yes,
-  write it (Recommended)"; trial: `docs/token-spend/trial-review-effort-2026-11.md`, medium found 81% of confirmed
-  findings against 63% at high, at 65% of the cost). `max` is not used without a measured reason. High wrote about 10%
+  with edge cases. Opus review agents run at medium; check and audit agents stay at high until a trial covers them.
+  This line says how a review is staffed, not when one runs: a general review or red team runs only on Michael's ask,
+  and the independent review of code that charges a client or sends client email always runs (Michael, 2026-12-01:
+  "Only when you ask (Rec.)", "Keep for charge/email (Rec.)"). When such a review runs and a decision on money, email,
+  sign-in, client data, gates or hooks rests on it, it gets two independent Opus reviewers at medium instead of one at
+  high, and the lead merges their findings (Michael, 2026-11-25, ROC-5026: "Yes, write it (Recommended)"; trial:
+  `docs/token-spend/trial-review-effort-2026-11.md`, medium found 81% of confirmed findings against 63% at high, at 65%
+  of the cost). `max` is not used without a measured reason. High wrote about 10%
   more output per request than medium in a week of transcripts (21% for Opus subagents in the week to 2026-11-24,
   `docs/token-spend/effort-2026-11.md`), roughly 2% more cost: it buys care, it is not a savings lever.
 - A second look after fixes reviews only the fix: the re-review gets the first review's findings and the diff of the
