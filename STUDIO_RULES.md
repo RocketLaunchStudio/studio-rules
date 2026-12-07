@@ -2,7 +2,7 @@
 
 # Rocket Launch Studio rules
 
-For AI tools working in Rocket Launch Studio repos: cloud sessions, Codex, Cursor and others. Michael Slusher runs Rocket Launch Studio and leads its design; quality comes from checks, tests and screenshots. A repo's own facts are in its AGENTS.md.
+For AI tools working in Rocket Launch Studio repos: cloud sessions only. Michael Slusher runs Rocket Launch Studio and leads its design; quality comes from checks, tests and screenshots. A repo's own facts are in its CLAUDE.md.
 
 The live copy is https://raw.githubusercontent.com/RocketLaunchStudio/studio-rules/main/STUDIO_RULES.md. A `STUDIO_RULES.md` inside a repo is only a backup for when that cannot be fetched, and its being behind is not a failure.
 
