@@ -26,7 +26,6 @@ Never print, commit or send a secret.
   what you did not check.
 - For anything judged by eye, show a screenshot and the URL or path to open.
 - Linear (team ROC) holds work worth tracking; `rls-linear --help` lists the commands. A small fix needs no issue.
-- A cloud session (`CLAUDE_CODE_REMOTE=true`) pushes its branch and opens a draft pull request. It does not land.
 - Michael's screen, keyboard and Chrome are his while he works. Use a simulator, a headless browser or one named
   app, not the whole screen.
 - Subagents: use the cheapest model that can do the job. Fable only when Michael asks for it.
