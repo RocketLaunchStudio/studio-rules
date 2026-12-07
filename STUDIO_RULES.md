@@ -211,6 +211,9 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
 - Every train repo lands each ready branch alone (`"each": true`), all at once, with no batching, halving, look-ahead
   hold or main-red pause; the retirements in the "Retired" bullet below go now, without waiting
   for a measurement.
+- Batch exception: a train repo with `"batch": true` (ATLAS) lands two or more ready branches that stack cleanly as one
+  batch, under one landing check on the combined commit, main still moving by fast-forward; if that check fails, each
+  branch is tried alone so a bad one is isolated (Michael, 2026-12-07, ROC-6601: "Yes, start it").
 - A repo whose `config/train.json` entry sets `maxLandingChecks` has at most that many landing checks run or wait on
   GitHub at once, first come, first served from a line on GitHub (`land-turn/slot/`, `scripts/landing_slot.py`), with
   no "start anyway"; the sweeper starts no more runs than there are free slots. A second check that holds the shared
@@ -357,6 +360,11 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   handoff, another session, or the end of a session that leaves work unlanded. Land once per piece. A branch push runs
   no CI: `rls-linear land` starts the check on the commit it lands (Michael, 2026-11-17: "Yes, stop it", ending CI on
   branch pushes and the push after each step; ROC-3342).
+- No CI unless it is truly needed. A change that is not code (a production row fix, a client record, notes, a data
+  correction) goes straight to its home, with no migration file, pull request or check: in the portal and CrewConsole,
+  `supabase-prod`'s `execute_sql`. CI runs only on code that can break what it guards, and once per landing. When a
+  rule or tool would make a loop of pull requests, checks and landings for such a change, drop the loop and fix the
+  rule.
 - Batch landings, for a one-person studio. A landing costs 10 to 25 minutes of checks and queue, so land only when
   the change is worth shipping. A piece is a finished change Michael will notice or use: an approved look, a working
   feature, a fixed bug, a finished tool. Small fixes found along the way ride with the piece in hand; otherwise they
