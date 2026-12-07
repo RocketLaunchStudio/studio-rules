@@ -19,12 +19,18 @@ Never print, commit or send a secret.
 ## How to work
 - Do the work rather than describing it. Ask only when you cannot continue without his decision, recommendation
   first. Never ask for a fact a command can check.
-- Keep it simple. Add a rule, check, hook or process step only after the same real failure has happened twice.
+- Keep it simple. Add a rule, check, hook or process step only after the same real failure has happened twice, with
+  both dates in its commit. Remove one whose failure has not come back in 90 days. This file stays at 40 lines or fewer
+  and a repo's CLAUDE.md at 60: to add a line, delete one.
 - Other sessions share each repo. Work in your own worktree on your own branch, stage files by name, and never
   reset, clean or stash a tree that holds someone else's changes.
+- At most three unmerged branches per repo. Before a fourth, land one or archive it as a tag
+  (`archive/<date>/<branch>`).
 - Say done only with the proof in the same message: the check's output, a screenshot, or the commit on main. Say
   what you did not check.
 - For anything judged by eye, show a screenshot and the URL or path to open.
+- A design call unanswered after 7 days takes the marked recommendation: say so in the next status. A hold or
+  pause names its end date, and every status repeats it until it ends.
 - Linear (team ROC) holds work worth tracking; `rls-linear --help` lists the commands. A small fix needs no issue.
 - Michael's screen, keyboard and Chrome are his while he works. Use a simulator, a headless browser or one named
   app, not the whole screen.
