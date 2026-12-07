@@ -15,10 +15,11 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
 - When a choice is yours and easy to undo, or the person would just pick your recommended option, take it, state the
   assumption in one line, and keep going.
 - Next steps come from live state: read the branch against `origin/main`, the issue and any running job this turn
-  before you write a next step or an ask. Ask Michael only for the Risk C acts, spending his money, a design pick
-  (with its render) or a step only he can take; work you can do, do, and say so in the recap. After a plan, one
-  option is "Check it first". Never ask to archive: the app archives sessions idle 7 days (Michael, 2026-12-07, red
-  team decision 3).
+  before you write a next step or an ask. Ask Michael only before a stop-list act ("Work list"), for a new look (with
+  its render) or for a step only he can take; work you can do, do, and say so in the recap. Follow-up work that
+  carries out a decision he made starts at once as its own session and is reported after; a card is only for new work
+  he never asked for. After a plan, one option is "Check it first". Never ask to archive: the app archives sessions
+  idle 7 days.
 - A plan says where each fact came from: checked this turn (name the command or file), a dated copy (name it and its
   date), or unverified (say why and which step will check it). Check every fact the first steps depend on before
   presenting the plan.
@@ -65,11 +66,12 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   Linear step. `rls-linear` (on PATH) makes every write; the Linear MCP servers are for reading.
 - Claim the issue you work on, file what you find, finish with proof. Risk tiers: the rls-linear plugin's
   `rules/risk-tiers.md`.
-- Finished Risk A and B work lands on main by itself, without waiting for "land it": `rls-linear land` marks it ready
+- Finished work lands on main by itself, without waiting for "land it": `rls-linear land` marks it ready
   where the repo's landing train is on (rls-linear `config/train.json`) and lands it at once elsewhere (in claude-plugins and RLS Demo, plain `land` opens a pull request with auto-merge). How each repo
-  lands, batches and checks: `rules/landing.md`. Work Michael judges by looking is tuned on its branch on a live view
-  and lands once, when he approves the piece; never land a round to show it to him (`rules/landing.md`, "When to
-  check, push and land"). A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
+  lands, batches and checks: `rules/landing.md`. A new look (a new part, screen, page or flow, or a redesign) is tuned
+  on its branch on a live view and lands once he approves it in the design system's Lab; a fix to an existing look
+  lands whenever it is ready. Never land a round to show it to him (`rules/landing.md`, "When to check, push and
+  land"). A cloud session (`CLAUDE_CODE_REMOTE=true`) never lands: it never
   merges, arms auto-merge, marks work ready or runs a workflow; it pushes its branch, opens a draft pull request and
   reports, and its lead lands it. That draft pull request is the mailbox: a lead that starts a cloud lane runs
   `rls-linear cloud-watch` in the background and answers on the pull request (Michael, 2026-11-30). The one exception
@@ -77,13 +79,17 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   it reviews lane pull requests and lands them with commands that start `RLS_CLOUD_LEAD=1` (Michael, 2026-12-01:
   "Yes, any RLS-CLOUD session"). A lane never writes that.
 - A small Risk A or B fix needs no Linear issue; its commit message is the record.
-- Michael approves these Risk C acts, before they run: charging a client, sending a message to a real client's
-  inbox, deleting his photos or video, permanently deleting production data and spending his money.
+- The stop list: until the new risk design lands (ROC-6602), agents stop for Michael's yes only before charging a
+  client, putting an email in a real client's inbox, deleting his photos or video, permanently deleting production
+  data, or spending his money. Details and the waits tools still hold:
+  `rules/risk-tiers.md`.
 
 ## Changing the rules
 - When Michael changes a rule in chat, it applies at once: write it into its file before acting on it, following
   `rules/changing-the-rules.md`, and say which sessions must restart.
-- Agents never make a rule on their own conclusion. To propose one, follow the same file.
+- Agents never make a rule on their own conclusion; to propose one, follow the same file. Agents write and tighten a
+  rule's wording themselves, without his review, and retire a temporary rule once it has done its job, asking him only
+  when unsure. Rule files hold short rules without his quotes; his words and dates live in `machine/RULES-HISTORY.md`.
 
 ## Checks and waiting
 - Each repo's `Gate:` line names its full check.
@@ -126,8 +132,8 @@ Where a rule cites `rules/landing.md`, `rules/deploys.md`, `rules/changing-the-r
   rls-linear hooks say when); a direct follow-on continues in the same session. Finish the piece in hand first, never
   mid-change. To hand off, run `rls-linear handoff` (`--new` with no issue and no commits); when the next piece is
   already planned on the issue, start it as a fresh session from the brief it prints without asking (a card only
-  where the app refuses the start), never a fork. New work still goes to Michael (2026-12-07, red team decision 6). The rule in full, with Michael's words, and how the
-  hooks nudge: the linear skill's `references/handing-off.md`.
+  where the app refuses the start), never a fork. New work he never asked for goes to him as a card. The rule in full
+  and how the hooks nudge: the linear skill's `references/handing-off.md`.
 - A whole thread (a lead, its linked sessions, their issues and loose items) moves to a new lead, on this account or
   another, only with `/rls-linear:hand-off-lead` and `/rls-linear:take-over`, never by prompt alone; the move is done
   when `rls-linear takeover ROC-n --check` passes (Michael, 2026-12-03, ROC-6311: "do it accurately without error").
@@ -332,15 +338,12 @@ Michael, 2026-11-28 (his words in machine/RULES-HISTORY.md; plan in claude-plugi
   branch sweep and `train tidy-refs` for each train repo, with the counts before and after in
   `~/.local/state/rls/repo-tidy.json`.
 - An agent may delete a GitHub branch only when its work is on main (`git cherry origin/main <branch>` lists nothing
-  left) or a copy is confirmed on GitHub under an `archive/<date>/` name at the same commit first. `main` is never
-  deleted. An `archive/` branch is converted to a tag: it goes only once a tag of the same name holds the same commit
-  on GitHub, and new archive copies are tags, not branches (Michael, 2026-11-20, cleanup v2: "Convert to tags
-  (Recommended)"). A branch that a dated audit record on main names as its home also goes once a tag under `archive/`
-  holds the same commit on GitHub, checked in the run (Michael, 2026-11-20, ROC-4094: "Yes I approve if everything
-  was checked by an opus agent and we have a backup if needed"; relayed first as "Yes - as recommended when the tag
-  matches the commit"); the session first has an Opus agent verify the list and keeps a backup bundle. The one route is `rls-linear branch-delete <branch>` (a dry run; `--apply`
-  deletes), which checks all of this and logs each restore command; the guard refuses every other remote delete,
-  including one in a script or a push that names an empty source.
+  left) or a copy is on GitHub under an `archive/` name at the same commit; `main` is never deleted. That check is the
+  guard against losing work, and no other condition applies (RULES-HISTORY.md, 2026-12-07). New archive copies are
+  tags; an `archive/` branch goes only once a tag of the same name holds its commit. A branch that a dated audit
+  record on main names as its home goes on the same tag check. The one route is `rls-linear branch-delete <branch>`
+  (a dry run; `--apply` deletes), which checks all of this and logs each restore command; the guard refuses every
+  other remote delete, including one in a script or a push that names an empty source.
   For many branches at once, `rls-linear branches --apply` (ROC-3586) archives each landed or superseded branch's tip
   at `refs/archive/<date>/<branch>` on GitHub and then deletes it through `branch-delete`; stranded ones are listed only.
   A landed branch goes once it is a day old, any other once it is 7 (ROC-5130).
@@ -353,22 +356,17 @@ The home of when to push and land; machine/CLAUDE.md, "Checks and waiting", poin
   handoff, another session, or the end of a session that leaves work unlanded. Land once per piece. A branch push runs
   no CI: `rls-linear land` starts the check on the commit it lands (Michael, 2026-11-17: "Yes, stop it", ending CI on
   branch pushes and the push after each step; ROC-3342).
-- Batch landings: this is a one-person studio (Michael, 2026-12-02: "Yes - write and then test or monitor its behavior
-  to prove it works well", approving this text after asking for "the best method that allows for iteration without
-  bloating our pipeline, making several more changes before we actually ship and waste time on landings that arent
-  necessary for a single person dev team"). A landing costs 10 to 25 minutes of checks and queue, so land only when
+- Batch landings, for a one-person studio. A landing costs 10 to 25 minutes of checks and queue, so land only when
   the change is worth shipping. A piece is a finished change Michael will notice or use: an approved look, a working
   feature, a fixed bug, a finished tool. Small fixes found along the way ride with the piece in hand; otherwise they
   collect on one branch per repo per session and land together when that session's work in the repo ends. Never land
   to show progress, to save work (push the branch instead) or only to close an issue.
-- Tune on the branch, land on approval, in every product (Michael, 2026-12-02: "Yes, every product (Recommended)",
-  asked whether agents in every product should tune on a branch and land only once he approves a piece, the way the
-  website has worked since ROC-5976). Work Michael judges by looking (a part, a screen, a page, a flow) is tuned on its
-  branch for as many rounds as it takes, and he reviews each round on a live view: a dev server in the Claude app's
-  browser pane, a simulator panel, a SwiftUI preview or RenderPreview picture, a hot-reloaded Debug build, or a branch
-  preview. A piece of such work is what he approves, and it lands once, after his yes. Never land a round to show it to
-  him. Work he does not judge by looking (tools, fixes, tests, the pipeline) lands once per finished piece, by itself,
-  as before.
+- Tune new looks on the branch, land on approval, in every product. A new look (a new part, screen, page or flow,
+  or a redesign of one) is tuned on its branch for as many rounds as it takes, and he reviews each round on a live
+  view: a dev server in the Claude app's browser pane, a simulator panel, a SwiftUI preview or RenderPreview picture, a
+  hot-reloaded Debug build, or a branch preview. He approves it in the design system's Lab, and it lands once, after
+  that. Never land a round to show it to him. A fix to an existing look, and work he does not judge by looking (tools,
+  fixes, tests, the pipeline), lands once per finished piece, by itself.
 - Land before the piece is finished only when another session is blocked on the change (one about to branch from
   `origin/main`, for example), Michael asked to use it now, or `rls-ds` or the Decide site must carry a ruling or part
   Michael has already approved. Work in progress is never
@@ -480,10 +478,7 @@ repo's AGENTS.md or CLAUDE.md names its commands and lane map.
   `train/mark/<branch>/<sha12>`, dispatches the workflow there with the same command and `RLS_MARK_BASE`, reads its
   run through rls-gh, and marks ready only on its pass; the Mac runs it only when GitHub cannot (dispatch refused, no
   runner for 10 minutes, a run cancelled), and `RLS_MARK_LOCAL=1` keeps it there for one landing. No other check runs on
-  GitHub for a branch alone before it is marked ready (Michael, 2026-11-25, of a precheck that ran every Verify lane:
-  "Drop now - but note to check and see if it actually is improved after we try a few").
-  After the first 10 landings on this flow, `rls-linear train measure <repo>` compares ready-to-main time, runner
-  minutes and send-backs with `docs/landing-checks/measurements-2026-11-25.md`, and the result goes on ROC-5071.
+  GitHub for a branch alone before it is marked ready.
 - Landing: one check per branch, scoped by the paths the branch changes. Where a repo has a lane map (the design
   system's Verify decide step, always read from origin/main), the branch runs the static lane plus each lane its paths
   reach, every lane for a path the map does not know, and every lane for a change to how the checks run. Elsewhere
@@ -717,23 +712,25 @@ Moved word for word from machine/CLAUDE.md, "Git: several sessions share each re
 
 ## Changing the rules: the procedure
 - When Michael changes a rule in chat, write it into its file (plugin, CLAUDE.md or skill) before acting on it, add his
-  exact words and the date to `machine/RULES-HISTORY.md` for a rule in machine/CLAUDE.md, in the files holding text moved out of it
-  (`rules/landing.md`, `landing-turn.md`, `deploys.md`, `folders.md`, `changing-the-rules.md`, `models.md`), in the macs skill
-  or in the linear skill's `references/handing-off.md`, record his exact words on every issue it decides with `rls-linear comment`,
-  and say which sessions must restart: a session keeps the text it loaded at start.
-- Agents never make a rule on their own conclusion. His words in chat apply at once. To propose a new or changed rule,
-  ask him in chat right then with the proposed text, the file, why, and your recommendation, so he can approve it at
-  once. Without his yes nothing is written.
+  exact words and the date to `machine/RULES-HISTORY.md`, record them on every issue it decides with `rls-linear
+  comment`, and say which sessions must restart: a session keeps the text it loaded at start.
+- Rule files hold short, plain rules without his quotes or dates. A rule may end with a short pointer to its history
+  entry (an issue number or "RULES-HISTORY.md, <date>"); his words live only there.
+- Agents write and tighten a rule's wording themselves; he does not review it. He decides what a rule is: agents never
+  make one on their own conclusion. To propose a new or changed rule, ask him in chat for the decision in plain words,
+  with why and your recommendation; without his yes nothing is written.
+- Agents retire temporary rules themselves: once a rule marked "for now", "until" or `Retire by` has done its job,
+  remove it and record why in `machine/RULES-HISTORY.md`. Ask him only when it is unclear whether it has.
 - In a session he is not in, file the proposal on Linear titled "Proposed rule: ..." (Owner Michael, Ask Product call)
   for the weekly rules review with Monday planning.
 - Existing rules are audited in rounds of up to 30, those without a quote of his first.
-- Size goals (Michael, 2026-12-07, ROC-6546, red team decision 4, replacing the 12-07 exact-byte limits): every
+- Size goals (ROC-6546): every
   always-loaded or whole-read rule file has a size goal in `plugins/rls-linear/config/rule-size-limits.json`.
   `tests/test_rule_sizes.py` warns when a file passes its goal and names its longest bullets as cut candidates; it
   never fails a landing, and Michael's rulings always land at once. A temporary rule carries `Retire by YYYY-MM-DD`
   in its text, and the same test fails once that date has passed. `scripts/tooling_budget.py` splits the same way:
   rule text (landing.md, machine CLAUDE.md) past its limit warns, code past its limit still fails until a raise file
-  says why (Michael, 2026-12-07, round 2 Q6: "Rule text warns, scripts stay gated (recommended)").
+  says why.
 - Dated planning notes (`*_2026-*.md`, `SPEC.md`) are history and evidence, not rules. Rules live in the machine-wide CLAUDE.md and the files it cites, in each
   repo's files and in the plugins.
 - Cloud sessions and other AI tools never see the machine-wide CLAUDE.md or `~/.claude`: they read the repo's
